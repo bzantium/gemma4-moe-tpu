@@ -2,8 +2,8 @@
 
 Serving [Gemma 4 26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B-it), a mixture-of-experts
 model, on one TPU v6e-4 with [vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu): how fast
-it gets, what limited it, and the four upstream fixes that came out of profiling it. The story is in
-[docs/blog.md](docs/blog.md).
+it gets, what limited it, and the four upstream fixes that came out of profiling it. The story is in the
+[blog post](https://bzantium.github.io/posts/gemma4-moe-tpu/).
 
 ## Results at a glance
 
@@ -83,11 +83,11 @@ Problems without a fix yet are in [docs/known_issues.md](docs/known_issues.md).
 
 | Path | Contents |
 |---|---|
-| `docs/` | the blog post, the step-by-step guide, all results, known issues, figures |
+| `docs/` | the step-by-step guide, all results, known issues, figures |
 | `patches/` | stand-ins for the upstream pull requests |
 | `scripts/` | create a TPU VM, set it up, download models, serve, run the suite |
 | `benchmarks/` | the load sweep (`sweep.py`, `suite.json`), GSM8K, datasets, kernel-only benchmarks |
-| `analysis/` | raw results to tables and figures, XProf trace parsers, the blog export |
+| `analysis/` | raw results to tables and figures, XProf trace parsers, figure export to the blog |
 | `results/` | summary tables and raw data; [results/README.md](results/README.md) explains run names |
 | `archive/sprint/` | the exact scripts that ran each experiment during the sprint |
 | `tests/` | tests for the benchmark tools (no TPU needed) |

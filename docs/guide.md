@@ -1,7 +1,7 @@
 # Guide: serve Gemma 4 26B-A4B on TPU v6e with vLLM-TorchTPU
 
 Step by step, from an empty Google Cloud project to a benchmark sweep. The final configuration and
-its numbers are in [results.md](results.md); the story behind them is in [blog.md](blog.md).
+its numbers are in [results.md](results.md); the story behind them is in the [blog post](https://bzantium.github.io/posts/gemma4-moe-tpu/).
 
 ## 1. Create a TPU VM
 

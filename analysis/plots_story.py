@@ -1,4 +1,4 @@
-"""Figures for the blog post "The Bottleneck Wasn't the Experts" (docs/blog.md).
+"""Figures for the blog post "The Bottleneck Wasn't the Experts" (https://bzantium.github.io/posts/gemma4-moe-tpu/).
 
 Usage: python analysis/plots_story.py   (writes docs/figures/<name>.png/.svg and <name>-dark.png/.svg)
 
