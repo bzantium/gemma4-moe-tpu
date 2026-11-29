@@ -89,7 +89,7 @@ Problems without a fix yet are in [docs/known_issues.md](docs/known_issues.md).
 | `benchmarks/` | the load sweep (`sweep.py`, `suite.json`), GSM8K, datasets, kernel-only benchmarks |
 | `analysis/` | raw results to tables and figures, XProf trace parsers, figure export to the blog |
 | `results/` | summary tables and raw data; [results/README.md](results/README.md) explains run names |
-| `archive/sprint/` | the exact scripts that ran each experiment during the sprint |
+| `archive/sprint/` | the flags of every sprint run and the experiment log, kept for provenance |
 | `tests/` | tests for the benchmark tools (no TPU needed) |
 
 ## Development
