@@ -19,10 +19,15 @@ Output tokens/s on a v6e-4 with TP=4 + EP, ShareGPT conversations, default sampl
 | INT8 + three fixes + MTP k=3 | 396 | 2,240 | 4,599 | 5,332 |
 | INT8 + three fixes + MTP k=7 | **559** | **2,836** | **4,780** | **5,346** |
 
-The INT8 rows are the mean of two warm passes on one VM; GSM8K is 96.2-96.4% for all three. The
-three fixes are the 512-token decode attention blocks, the padded-token skip in the MoE layers and
-the top-k candidate sampler. The chart uses random prompts with a fixed 128-token output, which
-isolates each change. All numbers: [docs/results.md](docs/results.md).
+The three fixes are the 512-token decode attention blocks, the padded-token skip in the MoE layers
+and the top-k candidate sampler. The INT8 rows are the mean of two warm passes on one VM; GSM8K is
+96.2-96.4% for all three.
+
+The chart and the table measure different workloads. The chart uses random 256-token prompts with
+exactly 128 output tokens, so each change is compared on the same work: 2,336 to 5,604 tokens/s at
+64 requests, without MTP. The table uses ShareGPT conversations, whose varying lengths cost
+throughput, and is where MTP is measured, since the drafter needs real text to guess from: 2,025 to
+5,346. All numbers: [docs/results.md](docs/results.md).
 
 ## Quickstart
 

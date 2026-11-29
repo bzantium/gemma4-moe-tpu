@@ -216,6 +216,9 @@ Two smaller items from the same profile:
   is used only when every request has a top-k of 64 or less, as Gemma's default does. +9% at 64
   requests.
 
+With the attention fix and both switches, random 256-token prompts reached 5,604 tokens/s at 64
+requests, 2.4x the 2,336 I started from. That is the last bar in the chart at the top.
+
 ## The fix changed the MTP answer
 
 After the attention fix I reran MTP, expecting the two gains to stack. They did not. With the stock
@@ -276,10 +279,13 @@ from an earlier VM of the same type):
 | Same, plus MTP k=7 | **559** | **2,836** | **4,780** | **5,346** |
 
 That is 2.6x at 64 requests and 5.2x at one, on the same four chips. GSM8K stayed at 96.2-96.4%
-with and without MTP (96.21% with k=7), against 96.59% for the FP8 checkpoint I started from. (The chart at the top uses random prompts with a fixed
-128-token output, so each step compares the same work; without MTP the content of the tokens does
-not change the cost. With MTP it does, since the drafter has nothing to guess from in random text,
-so the MTP numbers here are all on real conversations.)
+with and without MTP (96.21% with k=7), against 96.59% for the FP8 checkpoint I started from.
+
+These numbers are lower than the chart at the top because the workload differs, not the setup.
+The chart uses random 256-token prompts with exactly 128 output tokens, so every step does the same
+work and each change can be compared alone: 2,336 to 5,604 tokens/s at 64 requests. ShareGPT
+prompts and replies vary in length, which costs throughput (4,698 without MTP), and only real text
+gives the drafter something to guess, so MTP is measured there: 2,025 to 5,346.
 
 If I had to compress the week into advice for anyone serving an MoE on TPU:
 - **Check what your matrix unit multiplies.** On v6e that is BF16 and INT8. The GPU habit of FP8
