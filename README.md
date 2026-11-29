@@ -7,10 +7,8 @@ it gets, what limited it, and the four upstream fixes that came out of profiling
 
 ## Results at a glance
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bzantium/gemma4-moe-tpu/main/docs/figures/readme_v6e4-dark.png">
-  <img alt="Up to 5.2x the stock setup on one TPU v6e-4: ShareGPT output tokens/s at 1, 8, 32 and 64 requests" src="https://raw.githubusercontent.com/bzantium/gemma4-moe-tpu/main/docs/figures/readme_v6e4.png">
-</picture>
+![Up to 5.2x the stock setup on one TPU v6e-4: ShareGPT output tokens/s at 1, 8, 32 and 64 requests](docs/figures/readme_v6e4.png#gh-light-mode-only)
+![Up to 5.2x the stock setup on one TPU v6e-4: ShareGPT output tokens/s at 1, 8, 32 and 64 requests](docs/figures/readme_v6e4-dark.png#gh-dark-mode-only)
 
 Output tokens/s on a v6e-4 with TP=4 + EP, ShareGPT conversations, default sampling, at
 1 / 8 / 32 / 64 concurrent requests.
