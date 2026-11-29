@@ -1,4 +1,4 @@
-# Sprint archive
+# Sprint archive (TorchTPU Sprint 2026)
 
 Kept so every raw result can be traced to the flags that produced it. Nothing here is maintained or
 meant to be run; to run the final configuration, use the README quickstart or

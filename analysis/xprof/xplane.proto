@@ -1,3 +1,7 @@
+// Trimmed from the XPlane profiler schema in openxla/xla
+// (third_party/tsl/tsl/profiler/protobuf/xplane.proto, also published as google/tsl).
+// Copyright The TensorFlow Authors. Licensed under the Apache License, Version 2.0.
+// Only the messages needed to read XSpace traces are kept.
 syntax = "proto3";
 package tensorflow.profiler;
 message XSpace { repeated XPlane planes = 1; repeated string errors = 2; repeated string warnings = 3; repeated string hostnames = 4; }
