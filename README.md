@@ -81,16 +81,13 @@ ruff check . && ruff format --check .
 
 ## Acknowledgments
 
-This project was built for the TorchTPU Sprint 2026, a Google program for AI GDEs and TPU builders.
-Google Cloud credits were provided for this project. Thanks to the
-[vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu) project for the runtime this work builds
-on. The fixes from this work are proposed upstream as
-[#3864](https://github.com/vllm-project/vllm-torchtpu/pull/3864),
-[#3871](https://github.com/vllm-project/vllm-torchtpu/pull/3871),
-[#3872](https://github.com/vllm-project/vllm-torchtpu/pull/3872) and
-[#3878](https://github.com/vllm-project/vllm-torchtpu/pull/3878).
-
-`#TorchTPUSprint`
+This project was built for the TorchTPU Sprint 2026. Google Cloud credits were provided for this
+project. Thanks to the [vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu) project for the
+runtime this work builds on. The upstream changes from this work are proposed as
+[#3864](https://github.com/vllm-project/vllm-torchtpu/pull/3864) (MTP drafter LM head),
+[#3871](https://github.com/vllm-project/vllm-torchtpu/pull/3871) (a refactor that #3872 builds on),
+[#3872](https://github.com/vllm-project/vllm-torchtpu/pull/3872) (W8A8 INT8 checkpoints) and
+[#3878](https://github.com/vllm-project/vllm-torchtpu/pull/3878) (decode attention blocks).
 
 ## References
 
