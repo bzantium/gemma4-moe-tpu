@@ -1,0 +1,11 @@
+# Mean acceptance length L (tokens emitted per decode step per request, including the verified token)
+# and average draft acceptance rate, averaged over the 10-s SpecDecoding log intervals of the whole run.
+# Sampling used the model's generation_config defaults (temperature 1.0, top_k 64, top_p 0.95): vllm bench serve sets no temperature.
+run	k	mean_acceptance_length	draft_acceptance_pct	intervals
+w4-tp4-ep-mtp1	1	1.77	76.8	23
+w4-tp4-ep-mtp2	2	2.26	63.1	22
+w4-tp4-ep-mtp4	4	2.88	46.9	21
+w8-tp8-ep-mtp1	1	1.70	70.1	15
+w8-tp8-ep-mtp2	2	2.23	61.7	19
+w8-tp8-ep-mtp4	4	2.85	46.2	14
+w4-tp4-ep-mtp3	3	2.65		12

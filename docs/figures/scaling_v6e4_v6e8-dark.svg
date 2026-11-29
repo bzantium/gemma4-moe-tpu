@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="331.2pt" viewBox="0 0 648 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T17:56:38.069276</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 648 331.2 
+L 648 0 
+L 0 0 
+z
+" style="fill: #12151d"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.84 274.896 
+L 288.50087 274.896 
+L 288.50087 72.864 
+L 51.84 72.864 
+z
+" style="fill: #12151d"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="81.422609" y="289.4385" transform="rotate(-0 81.422609 289.4385)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="140.587826" y="289.4385" transform="rotate(-0 140.587826 289.4385)">8</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="199.753043" y="289.4385" transform="rotate(-0 199.753043 289.4385)">32</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="258.918261" y="289.4385" transform="rotate(-0 258.918261 289.4385)">64</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: middle; fill: #b4b6c3" x="170.170435" y="306.991" transform="rotate(-0 170.170435 306.991)">Concurrent requests</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 51.84 274.896 
+L 288.50087 274.896 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="279.16725" transform="rotate(-0 45.84 279.16725)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 51.84 247.325379 
+L 288.50087 247.325379 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="251.596629" transform="rotate(-0 45.84 251.596629)">500</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 51.84 219.754757 
+L 288.50087 219.754757 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="224.026007" transform="rotate(-0 45.84 224.026007)">1,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 51.84 192.184136 
+L 288.50087 192.184136 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="196.455386" transform="rotate(-0 45.84 196.455386)">1,500</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 51.84 164.613514 
+L 288.50087 164.613514 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="168.884764" transform="rotate(-0 45.84 168.884764)">2,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 51.84 137.042893 
+L 288.50087 137.042893 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="141.314143" transform="rotate(-0 45.84 141.314143)">2,500</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17">
+      <path d="M 51.84 109.472271 
+L 288.50087 109.472271 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="113.743521" transform="rotate(-0 45.84 113.743521)">3,000</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_19">
+      <path d="M 51.84 81.90165 
+L 288.50087 81.90165 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="45.84" y="86.1729" transform="rotate(-0 45.84 86.1729)">3,500</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 51.84 274.896 
+L 288.50087 274.896 
+" style="fill: none; stroke: #313646; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 81.422609 268.940746 
+L 140.587826 234.036339 
+L 199.753043 174.924927 
+L 258.918261 146.086056 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #7d8193; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="268.918261" y="149.458556" transform="rotate(-0 268.918261 149.458556)">v6e-4</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="268.918261" y="102.5885" transform="rotate(-0 268.918261 102.5885)">v6e-8</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="51.84" y="62.864" transform="rotate(-0 51.84 62.864)">Total</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m9b92fe0765" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #12151d; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pc95b474c7d)">
+     <use xlink:href="#m9b92fe0765" x="81.422609" y="268.940746" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="140.587826" y="234.036339" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="199.753043" y="174.924927" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="258.918261" y="146.086056" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <path d="M 81.422609 266.238825 
+L 140.587826 215.619164 
+L 199.753043 137.484023 
+L 258.918261 99.216 
+" clip-path="url(#pc95b474c7d)" style="fill: none; stroke: #7c7ff5; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_23">
+     <path d="M 60.39 87.6365 
+L 67.04 87.6365 
+L 73.69 87.6365 
+" style="fill: none; stroke: #7d8193; stroke-width: 2; stroke-linecap: round"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="81.29" y="90.9615" transform="rotate(-0 81.29 90.9615)">v6e-4</text>
+    </g>
+    <g id="line2d_24">
+     <path d="M 60.39 104.7365 
+L 67.04 104.7365 
+L 73.69 104.7365 
+" style="fill: none; stroke: #7c7ff5; stroke-width: 2; stroke-linecap: round"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="81.29" y="108.0615" transform="rotate(-0 81.29 108.0615)">v6e-8</text>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m70e39e4e2c" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #12151d; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pc95b474c7d)">
+     <use xlink:href="#m70e39e4e2c" x="81.422609" y="266.238825" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="140.587826" y="215.619164" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="199.753043" y="137.484023" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="258.918261" y="99.216" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 359.49913 274.896 
+L 596.16 274.896 
+L 596.16 72.864 
+L 359.49913 72.864 
+z
+" style="fill: #12151d"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_25"/>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="389.081739" y="289.4385" transform="rotate(-0 389.081739 289.4385)">1</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_26"/>
+     <g id="text_20">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="448.246957" y="289.4385" transform="rotate(-0 448.246957 289.4385)">8</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_27"/>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="507.412174" y="289.4385" transform="rotate(-0 507.412174 289.4385)">32</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_28"/>
+     <g id="text_22">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: middle; fill: #b4b6c3" x="566.577391" y="289.4385" transform="rotate(-0 566.577391 289.4385)">64</text>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: middle; fill: #b4b6c3" x="477.829565" y="306.991" transform="rotate(-0 477.829565 306.991)">Concurrent requests</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_9">
+     <g id="line2d_29">
+      <path d="M 359.49913 274.896 
+L 596.16 274.896 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30"/>
+     <g id="text_24">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="279.16725" transform="rotate(-0 353.49913 279.16725)">0</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_31">
+      <path d="M 359.49913 244.813808 
+L 596.16 244.813808 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32"/>
+     <g id="text_25">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="249.085058" transform="rotate(-0 353.49913 249.085058)">100</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_33">
+      <path d="M 359.49913 214.731616 
+L 596.16 214.731616 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34"/>
+     <g id="text_26">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="219.002866" transform="rotate(-0 353.49913 219.002866)">200</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_35">
+      <path d="M 359.49913 184.649425 
+L 596.16 184.649425 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36"/>
+     <g id="text_27">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="188.920675" transform="rotate(-0 353.49913 188.920675)">300</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_37">
+      <path d="M 359.49913 154.567233 
+L 596.16 154.567233 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38"/>
+     <g id="text_28">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="158.838483" transform="rotate(-0 353.49913 158.838483)">400</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_39">
+      <path d="M 359.49913 124.485041 
+L 596.16 124.485041 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_40"/>
+     <g id="text_29">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="128.756291" transform="rotate(-0 353.49913 128.756291)">500</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_41">
+      <path d="M 359.49913 94.402849 
+L 596.16 94.402849 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #232733; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_42"/>
+     <g id="text_30">
+      <text style="font-size: 8.5px; font-family: 'Geist Mono'; text-anchor: end; fill: #b4b6c3" x="353.49913" y="98.674099" transform="rotate(-0 353.49913 98.674099)">600</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 359.49913 274.896 
+L 596.16 274.896 
+" style="fill: none; stroke: #313646; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 389.081739 266.773808 
+L 448.246957 219.16874 
+L 507.412174 138.548466 
+L 566.577391 99.216 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #7d8193; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="576.577391" y="102.5885" transform="rotate(-0 576.577391 102.5885)">v6e-4</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="576.577391" y="158.466171" transform="rotate(-0 576.577391 158.466171)">v6e-8</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="359.49913" y="62.864" transform="rotate(-0 359.49913 62.864)">Per chip</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p4a30413806)">
+     <use xlink:href="#m9b92fe0765" x="389.081739" y="266.773808" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="448.246957" y="219.16874" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="507.412174" y="138.548466" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m9b92fe0765" x="566.577391" y="99.216" style="fill: #7d8193; stroke: #12151d; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_44">
+    <path d="M 389.081739 268.99237 
+L 448.246957 234.473055 
+L 507.412174 181.189973 
+L 566.577391 155.093671 
+" clip-path="url(#p4a30413806)" style="fill: none; stroke: #7c7ff5; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p4a30413806)">
+     <use xlink:href="#m70e39e4e2c" x="389.081739" y="268.99237" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="448.246957" y="234.473055" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="507.412174" y="181.189973" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+     <use xlink:href="#m70e39e4e2c" x="566.577391" y="155.093671" style="fill: #7c7ff5; stroke: #12151d; stroke-width: 2"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_34">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="7.776" y="24.36" transform="rotate(-0 7.776 24.36)">v6e-8 is faster; v6e-4 does more per chip</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 10.5px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="7.776" y="42.0165" transform="rotate(-0 7.776 42.0165)">TP + EP, no MTP. Left: output tokens/s. Right: output tokens/s per chip</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 7.5px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3; opacity: 0.85" x="7.776" y="322.3635" transform="rotate(-0 7.776 322.3635)">vllm-torchtpu 0.33.0, FP8 weights and KV cache, 256-token prompts, 128 output tokens.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc95b474c7d">
+   <rect x="51.84" y="72.864" width="236.66087" height="202.032"/>
+  </clipPath>
+  <clipPath id="p4a30413806">
+   <rect x="359.49913" y="72.864" width="236.66087" height="202.032"/>
+  </clipPath>
+ </defs>
+</svg>

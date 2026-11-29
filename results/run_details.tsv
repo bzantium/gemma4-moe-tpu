@@ -1,0 +1,13 @@
+# Per-run server details from the serve logs (warm sweep). KV cache size is the first value logged (DP: per replica).
+# Draft acceptance = mean of the per-interval "Avg Draft acceptance rate" lines over the whole run (n = interval count).
+run	startup_s	kv_cache_tokens	mtp_k	gmu	draft_acceptance
+w4-tp4-ep	796	423233	-	0.8	-
+w4-tp4-ep-mtp4	1532	265133	4	0.6	46.9% (n=21)
+w4-tp4-mtp4	1426	218194	4	0.6	47.2% (n=23)
+w4-tp4-ep-mtp2	1231	265193	2	0.6	(see serve log)
+w8-tp8-ep	691	506050	-	0.8	-
+w8-tp8-ep-mtp4	1502	350342	4	0.6	46.2% (n=14)
+w8-dp2-tp4-ep	721	493134	-	0.8	-
+w8-dp2-tp4-ep-mtp4	(running)	335034	4	0.6	(running)
+v1-mtp4 (v6e-1)	1036	15086	4	0.95	40-42% warm pass, 40-65% first pass
+v1-base (v6e-1)	826	21635	-	0.95	-

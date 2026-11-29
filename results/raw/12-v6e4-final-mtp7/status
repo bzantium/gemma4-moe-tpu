@@ -1,0 +1,28 @@
+BOOTI_OK
+w4k-i8-fix-mtp3-prof startup_s 976
+w4k-i8-fix-mtp3-prof prof 5.5G
+w4k-i8-fix-mtp3-prof done
+w4k-i8-fix-mtp3-sv-prof startup_s 766
+w4k-i8-fix-mtp3-sv-prof prof 5.5G
+w4k-i8-fix-mtp3-sv-prof done
+QI1DONE
+w4k-i8-best-mtp7 startup_s 1366
+w4k-i8-best-mtp7n startup_s 1442
+w4k-i8-best-mtp7n.o1k warm_line 5584
+w4k-i8-best-mtp7n.o1k end_line 6427
+w4k-i8-best-mtp7n.sg warm_line 7071
+w4k-i8-best-mtp7n.sg end_line 7718
+w4k-i8-best-mtp7n done
+w4k-i8-fix-mtp3-svn startup_s 931
+w4k-i8-fix-mtp3-svn.r256 warm_line 5005
+w4k-i8-fix-mtp3-svn.r256 end_line 5645
+w4k-i8-fix-mtp3-svn.sg warm_line 6305
+w4k-i8-fix-mtp3-svn.sg end_line 6957
+w4k-i8-fix-mtp3-svn done
+w4k-i8-best-mtp1n startup_s 1006
+w4k-i8-best-mtp1n.r256 warm_line 4916
+w4k-i8-best-mtp1n.r256 end_line 5562
+w4k-i8-best-mtp1n.sg warm_line 6239
+w4k-i8-best-mtp1n.sg end_line 6919
+w4k-i8-best-mtp1n done
+QI2DONE

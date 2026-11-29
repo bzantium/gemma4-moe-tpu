@@ -1,0 +1,28 @@
+w8x-i8-tp8-ep startup_s 481
+w8x-i8-tp8-ep.r256 warm_line 3303
+w8x-i8-tp8-ep.r256 end_line 3853
+w8x-i8-tp8-ep.sg warm_line 4407
+w8x-i8-tp8-ep.sg end_line 4961
+w8x-i8-tp8-ep done
+w8x-i8-tp8-ep-mtp2 startup_s 1081
+w8x-i8-tp8-ep-mtp2.r256 warm_line 9078
+w8x-i8-tp8-ep-mtp2.r256 end_line 9636
+w8x-i8-tp8-ep-mtp2.sg warm_line 10196
+w8x-i8-tp8-ep-mtp2.sg end_line 10757
+w8x-i8-tp8-ep-mtp2 done
+w8x-i8-tp8-ep-mtp1 startup_s 976
+w8x-i8-tp8-ep-mtp1.r256 warm_line 8707
+w8x-i8-tp8-ep-mtp1.r256 end_line 9263
+w8x-i8-tp8-ep-mtp1 done
+w8x-i8-tp8-ep-mtp4 startup_s 1096
+w8x-i8-tp8-ep-mtp4.r256 warm_line 9444
+w8x-i8-tp8-ep-mtp4.r256 end_line 10002
+w8x-i8-tp8-ep-mtp4 done
+w8x-i8-dp2-tp4-ep startup_s 480
+w8x-i8-dp2-tp4-ep.r256 warm_line 10054
+w8x-i8-dp2-tp4-ep.r256 end_line 10624
+w8x-i8-dp2-tp4-ep done
+w8x-i8-tp8 startup_s 405
+w8x-i8-tp8.r256 warm_line 3305
+w8x-i8-tp8.r256 end_line 3857
+w8x-i8-tp8 done

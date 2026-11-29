@@ -1,0 +1,26 @@
+[project]
+name = "gemma4-moe-tpu"
+version = "0.1.0"
+description = "Benchmark suite for Mixture-of-Experts serving on Cloud TPU v6e with vLLM-TorchTPU"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = ["aiohttp"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["archive", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+# The formatter keeps code within the line length; long strings and comments are allowed.
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# One-off trace parsers kept as they were run.
+"analysis/xprof/*" = ["E402", "E731", "E741", "UP031"]

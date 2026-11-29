@@ -1,0 +1,80 @@
+BOOTR_OK
+pytest sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+ab-main-i8 startup_s 345
+ab-main-i8.r256 warm_line 2290
+ab-main-i8.r256 end_line 2935
+ab-main-i8.lctx warm_line 3405
+ab-main-i8.lctx end_line 3875
+ab-main-i8 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9621 on 1319 in 115.6 s
+ab-main-i8 done
+ab-pr-i8 startup_s 285
+ab-pr-i8.r256 warm_line 2288
+ab-pr-i8.r256 end_line 2924
+ab-pr-i8.lctx warm_line 3401
+ab-pr-i8.lctx end_line 3876
+ab-pr-i8 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9644 on 1319 in 63.6 s
+ab-pr-i8 done
+ab-main-bf16 startup_s 271
+ab-main-bf16.r256 warm_line 2341
+ab-main-bf16.r256 end_line 3009
+ab-main-bf16 gsm gsm8k google/gemma-4-26B-A4B-it: 0.9636 on 1319 in 131.8 s
+ab-main-bf16 done
+ab-pr-bf16 startup_s 270
+ab-pr-bf16.r256 warm_line 2338
+ab-pr-bf16.r256 end_line 2998
+ab-pr-bf16 gsm gsm8k google/gemma-4-26B-A4B-it: 0.9666 on 1319 in 83.9 s
+ab-pr-bf16 done
+ab-main-i8-prof startup_s 225
+ab-main-i8-prof prof 3.9G
+ab-main-i8-prof done
+ab-pr-i8-prof startup_s 225
+ab-pr-i8-prof prof 3.9G
+ab-pr-i8-prof done
+QR1DONE
+bench_decode_len done
+pytest_pr 28 passed, 19 warnings in 73.62s (0:01:13)
+pytest_prx 28 passed, 19 warnings in 75.65s (0:01:15)
+ab-pr1024-i8 done (skipped; kernel bench covers it, window skip runs instead)
+ab-pr2048-i8 done (skipped; kernel bench covers it, window skip runs instead)
+ab-prx-i8 startup_s 285
+ab-prx-i8.r256 warm_line 2286
+ab-prx-i8.r256 end_line 2919
+ab-prx-i8.lctx warm_line 3388
+ab-prx-i8.lctx end_line 3856
+ab-prx-i8 done
+ab-main-i8-mtp3 startup_s 855
+ab-main-i8-mtp3.r256 warm_line 5359
+ab-main-i8-mtp3.r256 end_line 6000
+ab-main-i8-mtp3 done
+ab-pr-i8-mtp3 startup_s 736
+ab-pr-i8-mtp3.r256 warm_line 5350
+ab-pr-i8-mtp3.r256 end_line 5992
+ab-pr-i8-mtp3 done
+QR6DONE
+bench_decode_len_w done
+pytest_prw 28 passed, 19 warnings in 74.42s (0:01:14)
+ab-prw-i8 startup_s 285
+ab-prw-i8.r256 warm_line 2287
+ab-prw-i8.r256 end_line 2924
+ab-prw-i8.lctx warm_line 3392
+qr8 cancelled (dec8k dropped)
+ab-prw-i8.lctx end_line 3860
+ab-prw-i8 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9613 on 1319 in 64.4 s
+ab-prw-i8 done
+QR7DONE
+bench_decode_len_prf done
+pytest3_pr 2 failed, 28 passed, 22 warnings in 135.41s (0:02:15)
+pytest3_prw 2 failed, 28 passed, 22 warnings in 135.65s (0:02:15)
+pytest3_prf 2 failed, 28 passed, 22 warnings in 136.62s (0:02:16)
+ab-prf-i8 startup_s 286
+ab-prf-i8.r256 warm_line 2284
+ab-prf-i8.r256 end_line 2923
+ab-prf-i8.lctx warm_line 3384
+ab-prf-i8.lctx end_line 3847
+ab-prf-i8 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9636 on 1319 in 64.0 s
+ab-prf-i8 done
+QR9DONE
+pytest4_pr 30 passed, 22 warnings in 135.71s (0:02:15)
+pytest4_prw 30 passed, 22 warnings in 135.13s (0:02:15)
+pytest4_prf 30 passed, 22 warnings in 137.06s (0:02:17)
+QR10DONE

@@ -1,0 +1,37 @@
+{
+  "name": "tp1-restart",
+  "slice": "v6e-1",
+  "model": "RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic",
+  "flags": [
+    "--kv-cache-dtype",
+    "fp8",
+    "--no-enable-prefix-caching",
+    "--limit-mm-per-prompt",
+    "{\"image\": 0, \"audio\": 0, \"video\": 0}",
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "2048"
+  ],
+  "env": {
+    "TPU_PARALLEL_PRECOMPILE": "1"
+  },
+  "startup_s": 860.1,
+  "status": "ok",
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 2,
+      "elapsed_s": 6.98,
+      "prompt_tokens_mean": 276,
+      "output_tokens_per_s": 36.66,
+      "ttft_p50_s": 0.0676,
+      "ttft_p99_s": 0.068,
+      "itl_p50_ms": 26.97,
+      "itl_p99_ms": 27.16
+    }
+  ],
+  "spec_acceptance": null,
+  "spec_metrics": {},
+  "total_s": 906.9
+}

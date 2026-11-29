@@ -1,0 +1,9 @@
+w4-tp4-ep-mtp2-kvbf16 startup_s 1472
+w4-tp4-ep-mtp2-kvbf16 done
+w4-tp4-ep-mtp2-gmu07 startup_s 1187
+w4-tp4-ep-mtp2-gmu07 done
+w4x-bf16-tp4-ep-mtp1 FAIL_START
+w4x-bf16-tp4-ep FAIL_START
+w4x-tp4-ep-mtp4 FAIL_START
+w4x-tp4-ep-mtp2 FAIL_START
+PDONE

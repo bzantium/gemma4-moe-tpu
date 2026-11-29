@@ -1,0 +1,17 @@
+BOOTG_OK
+w4k-i8-best startup_s 375
+w4k-i8-best gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9644 on 1319 in 64.7 s
+w4k-i8-best.r256 warm_line 3632
+w4k-i8-best.r256 end_line 4265
+w4k-i8-best.sg warm_line 4940
+w4k-i8-best.sg end_line 5613
+w4k-i8-best.o1k warm_line 6556
+w4k-i8-best.o1k end_line 7499
+w4k-i8-best done
+w4k-i8-fixb FAIL_START
+rpa-pr-test 1 failed, 13 passed in 67.07s (0:01:07)
+w4k-i8-fixb-mtp1 FAIL_START
+w4k-i8-fix-mtp3-sv FAIL_START
+QG1DONE
+w4k-i8-fixb-o FAIL_START
+QG2DONE

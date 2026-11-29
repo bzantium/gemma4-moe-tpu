@@ -1,0 +1,1 @@
+{"method":"mtp","model":"google/gemma-4-26B-A4B-it-assistant","num_speculative_tokens":1} {"method":"mtp","model":"google/gemma-4-26B-A4B-it-assistant","num_speculative_tokens":3}

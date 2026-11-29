@@ -1,0 +1,40 @@
+w4-tp4-ep startup_s 796
+w4-tp4-ep done
+w4-tp4-ep-mtp4 startup_s 1532
+w4-tp4-ep-mtp4 done
+w4-tp4-mtp4 startup_s 1426
+w4-tp4-mtp4 done
+w4-tp4-ep-mtp2 startup_s 1231
+w4-tp4-ep-mtp2 done
+w4-dp2-tp2-ep-mtp4 startup_s 1801
+w4-dp2-tp2-ep-mtp4 done
+w4-dp4-ep-mtp4 startup_s 2132
+w4-dp4-ep-mtp4 done
+Q9DONE
+w4-tp4-ep-mtp1 startup_s 1127
+w4-tp4-ep-mtp1 done
+w4-tp4-ep-mtp3 startup_s 841
+w4-tp4-ep-mtp3 done
+w4-tp4-ep-mtp2-mbt8k startup_s 1516
+w4-tp4-ep-mtp2-mbt8k done
+w4-tp4-ep-mtp2-kvbf16 done
+w4-tp4-ep-mtp2-gmu07 startup_s 1187
+w4-tp4-ep-mtp2-gmu07 done
+Q10DONE
+w4x-tp4-ep startup_s 300
+w4x-tp4-ep.in4k warm_line 1745
+w4x-tp4-ep.in4k end_line 2033
+w4x-tp4-ep.sg warm_line 2587
+w4x-tp4-ep.sg end_line 3140
+w4x-tp4-ep.sgt0 warm_line 3692
+w4x-tp4-ep.sgt0 end_line 4245
+w4x-tp4-ep done
+w4x-tp4-ep-mtp1 startup_s 691
+w4x-tp4-ep-mtp1.in4k warm_line 4464
+w4x-tp4-ep-mtp1.in4k end_line 4765
+w4x-tp4-ep-mtp1.sg warm_line 5328
+w4x-tp4-ep-mtp1.sg end_line 5888
+w4x-tp4-ep-mtp1.sgt0 warm_line 6448
+w4x-tp4-ep-mtp1.sgt0 end_line 7006
+w4x-tp4-ep-mtp1 done
+w4x-tp4-ep-mtp1-mbt1k startup_s 1006
