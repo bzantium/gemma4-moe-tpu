@@ -11,8 +11,16 @@ The FP8 path already handles the same layout for FP8 channel-wise checkpoints: i
 checkpoint weight and scale, dequantizes to float32 and requantizes into the runtime format
 (MOE_REQUANTIZE_WEIGHT_DTYPE / REQUANTIZE_WEIGHT_DTYPE). The only difference for INT8 is the
 dtype of the checkpoint weight parameter, so this patch reuses that path and allocates the
-weight as int8. Run the server with MOE_REQUANTIZE_WEIGHT_DTYPE=int8 REQUANTIZE_WEIGHT_DTYPE=int8
-so the requantization is lossless (channel-wise INT8 to channel-wise INT8).
+weight as int8. Run the server with MOE_REQUANTIZE_WEIGHT_DTYPE=int8 REQUANTIZE_WEIGHT_DTYPE=int8:
+both default to FP8, so without them the INT8 checkpoint is requantized to FP8, the slow format on v6e.
+
+With per-channel INT8 as the runtime format (no block size), the round trip through float32 is exact
+only for channels whose largest value is +-127. Any other channel is rescaled to the full INT8 range,
+so the weights are close to, but not exactly, the calibrated checkpoint. On GSM8K the difference was
+within noise: 96.13% with this patch, against 96.21% (one problem of 1,319) when the values are kept.
+vllm-project/vllm-torchtpu#3872, on top of the #3871 refactor, keeps them as they are and makes INT8
+the default for this checkpoint. Once #3871 and #3872 are released, this patch and the two variables
+are no longer needed.
 """
 
 from __future__ import annotations
