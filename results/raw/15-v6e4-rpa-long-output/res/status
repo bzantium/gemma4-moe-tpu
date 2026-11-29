@@ -1,0 +1,55 @@
+BOOTS_OK
+s-best startup_s 375
+s-best.sg warm_line 2288
+s-best.sg end_line 2950
+s-best.sg2 warm_line 3616
+s-best.sg2 end_line 4278
+s-best gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9629 on 1319 in 61.7 s
+s-best done
+s-best-mtp3 startup_s 1051
+s-best-mtp3.sg warm_line 5438
+s-best-mtp3.sg end_line 6095
+s-best-mtp3.sg2 warm_line 6749
+s-best-mtp3.sg2 end_line 7404
+s-best-mtp3 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9636 on 1319 in 45.6 s
+s-best-mtp3 done
+s-best-mtp7 startup_s 1321
+s-best-mtp7.sg warm_line 5658
+s-best-mtp7.sg end_line 6298
+s-best-mtp7.sg2 warm_line 6943
+s-best-mtp7.sg2 end_line 7582
+s-best-mtp7 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9621 on 1319 in 51.4 s
+s-best-mtp7 done
+tryit startup_s 510
+tryit gsm gsm8k amd/gemma-4-26B-A4B-it-w8a8-llmcompressor: 0.9613 on 1319 in 62.2 s
+tryit done
+s-best-mtp3-prof startup_s 811
+s-best-mtp3-prof prof 4.1G
+s-best-mtp3-prof done
+QS1DONE
+ab-main-i8-d4 startup_s 300
+ab-main-i8-d4.r256 warm_line 2293
+ab-main-i8-d4.r256 end_line 2938
+ab-main-i8-d4.dec4k warm_line 2938
+ab-main-i8-d4.dec4k end_line 3651
+ab-main-i8-d4 done
+ab-pr-i8-d4 startup_s 286
+ab-pr-i8-d4.r256 warm_line 2282
+ab-pr-i8-d4.r256 end_line 2921
+ab-pr-i8-d4.dec4k warm_line 2921
+ab-pr-i8-d4.dec4k end_line 3581
+ab-pr-i8-d4 done
+ab-prw-i8-d4 startup_s 286
+ab-prw-i8-d4.r256 warm_line 2283
+ab-prw-i8-d4.r256 end_line 2921
+ab-prw-i8-d4.dec4k warm_line 2921
+ab-prw-i8-d4.dec4k end_line 3566
+ab-prw-i8-d4 done
+QS3DONE
+ab-prf-i8-d4 startup_s 285
+ab-prf-i8-d4.r256 warm_line 2286
+ab-prf-i8-d4.r256 end_line 2923
+ab-prf-i8-d4.dec4k warm_line 2923
+ab-prf-i8-d4.dec4k end_line 3558
+ab-prf-i8-d4 done
+QS4DONE

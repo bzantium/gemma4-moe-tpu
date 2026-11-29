@@ -1,0 +1,39 @@
+# benchmarks/kernels/bench_rpa_verify.py on one v6e chip (spot tpu-v6e-4k, 2026-11-29), FP8 e5m2 KV cache,
+# per-rank Gemma 4 shapes at TP=4, no TPU_RPA_DECODE_BLOCKS set. Median us per call over 50 iterations.
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=64 mean_kv=387 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+decode1         1129.6
+mixed            974.5     1.00x  0.0176
+static           952.0     0.98x  0.0176
+static-b1        947.9     0.97x  0.0176
+static-b2        946.7     0.97x  0.0176
+static-b3        957.8     0.98x  0.0176
+static-b4        948.8     0.97x  0.0176
+flat            1863.6     1.91x  0.022
+layer=global hq=4 hkv=1 hd=512 k=3 seqs=64 mean_kv=387 page=256 max_len=8192
+decode1         1897.2
+mixed           1759.7     1.00x  0.0176
+static          1719.9     0.98x  0.0176
+static-b1       1706.1     0.97x  0.0176
+static-b2       1714.1     0.97x  0.0176
+static-b3       1722.9     0.98x  0.0176
+static-b4       1722.2     0.98x  0.0176
+flat            2677.6     1.52x  0.0225
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=64 mean_kv=1034 page=256 max_len=8192
+decode1         1130.3
+mixed           1049.4     1.00x  0.0103
+static           997.1     0.95x  0.0103
+static-b1        995.7     0.95x  0.0103
+static-b2        975.0     0.93x  0.0103
+static-b3       1005.8     0.96x  0.0103
+static-b4        971.4     0.93x  0.0103
+flat            1849.1     1.76x  0.0107
+layer=sliding hq=4 hkv=2 hd=256 k=1 seqs=64 mean_kv=387 page=256 max_len=8192
+decode1         1112.9
+mixed            939.9     1.00x  0.0137
+static           932.6     0.99x  0.0137
+static-b1        931.8     0.99x  0.0137
+static-b2        929.5     0.99x  0.0137
+static-b3        938.3     1.00x  0.0137
+static-b4        933.1     0.99x  0.0137
+flat            1357.0     1.44x  0.0215

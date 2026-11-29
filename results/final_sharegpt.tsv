@@ -1,0 +1,25 @@
+run	preset	concurrency	output_tok_s	median_ttft	p99_ttft	median_tpot	p99_tpot	mean_acceptance_length	draft_acceptance_pct
+s-best-mtp3	sg	1	388	21	41	2	7	3.59	86.29
+s-best-mtp3	sg	32	4558	77	408	6	44	3.59	86.29
+s-best-mtp3	sg	64	5189	125	952	11	86	3.59	86.29
+s-best-mtp3	sg	8	2280	41	127	3	15	3.59	86.29
+s-best-mtp3	sg2	1	404	20	40	2	9	3.50	83.46
+s-best-mtp3	sg2	32	4640	68	297	6	31	3.50	83.46
+s-best-mtp3	sg2	64	5475	116	891	11	70	3.50	83.46
+s-best-mtp3	sg2	8	2200	39	309	3	21	3.50	83.46
+s-best-mtp7	sg	1	557	23	42	2	9	5.60	65.69
+s-best-mtp7	sg	32	4934	108	324	6	32	5.60	65.69
+s-best-mtp7	sg	64	5319	190	713	10	66	5.60	65.69
+s-best-mtp7	sg	8	2860	43	214	3	12	5.60	65.69
+s-best-mtp7	sg2	1	560	22	42	2	10	5.82	68.89
+s-best-mtp7	sg2	32	4626	111	455	6	30	5.82	68.89
+s-best-mtp7	sg2	64	5372	193	803	11	60	5.82	68.89
+s-best-mtp7	sg2	8	2812	44	260	2	10	5.82	68.89
+s-best	sg	1	286	16	37	3	4		
+s-best	sg	32	3208	32	240	8	34		
+s-best	sg	64	4662	49	500	11	51		
+s-best	sg	8	1514	27	76	4	5		
+s-best	sg2	1	281	16	37	3	4		
+s-best	sg2	32	3254	39	297	7	30		
+s-best	sg2	64	4733	48	502	11	44		
+s-best	sg2	8	1549	26	75	4	5		

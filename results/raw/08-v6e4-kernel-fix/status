@@ -1,0 +1,209 @@
+w4-tp4-ep startup_s 796
+w4-tp4-ep done
+w4-tp4-ep-mtp4 startup_s 1532
+w4-tp4-ep-mtp4 done
+w4-tp4-mtp4 startup_s 1426
+w4-tp4-mtp4 done
+w4-tp4-ep-mtp2 startup_s 1231
+w4-tp4-ep-mtp2 done
+w4-dp2-tp2-ep-mtp4 startup_s 1801
+w4-dp2-tp2-ep-mtp4 done
+w4-dp4-ep-mtp4 startup_s 2132
+w4-dp4-ep-mtp4 done
+Q9DONE
+w4-tp4-ep-mtp1 startup_s 1127
+w4-tp4-ep-mtp1 done
+w4-tp4-ep-mtp3 startup_s 841
+w4-tp4-ep-mtp3 done
+w4-tp4-ep-mtp2-mbt8k startup_s 1516
+w4-tp4-ep-mtp2-mbt8k done
+w4-tp4-ep-mtp2-kvbf16 done
+w4-tp4-ep-mtp2-gmu07 startup_s 1187
+w4-tp4-ep-mtp2-gmu07 done
+Q10DONE
+w4x-tp4-ep startup_s 300
+w4x-tp4-ep.in4k warm_line 1745
+w4x-tp4-ep.in4k end_line 2033
+w4x-tp4-ep.sg warm_line 2587
+w4x-tp4-ep.sg end_line 3140
+w4x-tp4-ep.sgt0 warm_line 3692
+w4x-tp4-ep.sgt0 end_line 4245
+w4x-tp4-ep done
+w4x-tp4-ep-mtp1 startup_s 691
+w4x-tp4-ep-mtp1.in4k warm_line 4464
+w4x-tp4-ep-mtp1.in4k end_line 4765
+w4x-tp4-ep-mtp1.sg warm_line 5328
+w4x-tp4-ep-mtp1.sg end_line 5888
+w4x-tp4-ep-mtp1.sgt0 warm_line 6448
+w4x-tp4-ep-mtp1.sgt0 end_line 7006
+w4x-tp4-ep-mtp1 done
+w4x-tp4-ep-mtp1-mbt1k startup_s 1006
+w4x-tp4-ep-mtp1-mbt1k.in4k warm_line 4372
+w4x-tp4-ep-mtp1-mbt1k.in4k end_line 4673
+w4x-tp4-ep-mtp1-mbt1k done
+w4x-tp4-ep-mtp1-mbt8k startup_s 1276
+w4x-tp4-ep-mtp1-mbt8k.in4k warm_line 4668
+w4x-tp4-ep-mtp1-mbt8k.in4k end_line 4973
+w4x-tp4-ep-mtp1-mbt8k done
+w4x-tp4-ep-mtp2 startup_s 766
+w4x-tp4-ep-mtp2.sg warm_line 4906
+w4x-tp4-ep-mtp2.sg end_line 5463
+w4x-tp4-ep-mtp2.sgt0 warm_line 6019
+w4x-tp4-ep-mtp2.sgt0 end_line 6572
+w4x-tp4-ep-mtp2 done
+w4x-tp4-ep-mtp4 startup_s 961
+w4x-tp4-ep-mtp4.sg warm_line 5091
+w4x-tp4-ep-mtp4.sg end_line 5653
+w4x-tp4-ep-mtp4.sgt0 warm_line 6203
+w4x-tp4-ep-mtp4.sgt0 end_line 6753
+w4x-tp4-ep-mtp4 done
+bf16 ready
+w4x-bf16-tp4-ep startup_s 465
+w4x-bf16-tp4-ep.r256 warm_line 2036
+w4x-bf16-tp4-ep.r256 end_line 2581
+w4x-bf16-tp4-ep.sg warm_line 3129
+w4x-bf16-tp4-ep.sg end_line 3677
+w4x-bf16-tp4-ep done
+w4x-bf16-tp4-ep-mtp1 startup_s 885
+w4x-bf16-tp4-ep-mtp1.r256 warm_line 4752
+w4x-bf16-tp4-ep-mtp1.r256 end_line 5304
+w4x-bf16-tp4-ep-mtp1.sg warm_line 5861
+w4x-bf16-tp4-ep-mtp1.sg end_line 6415
+w4x-bf16-tp4-ep-mtp1 done
+Q12DONE
+w4x-int8moe-tp4-ep startup_s 720
+w4x-int8moe-tp4-ep.r256 warm_line 2012
+w4x-int8moe-tp4-ep.r256 end_line 2560
+w4x-int8moe-tp4-ep.sg warm_line 3114
+w4x-int8moe-tp4-ep.sg end_line 3667
+w4x-int8moe-tp4-ep done
+w4x-int8all-tp4-ep startup_s 465
+w4x-int8all-tp4-ep.r256 warm_line 2006
+w4x-int8all-tp4-ep.r256 end_line 2549
+w4x-int8all-tp4-ep.sg warm_line 3094
+w4x-int8all-tp4-ep.sg end_line 3638
+w4x-int8all-tp4-ep done
+Q15DONE
+w4x-i8ckpt-tp4-ep startup_s 451
+w4x-i8ckpt-tp4-ep.r256 warm_line 2006
+w4x-i8ckpt-tp4-ep.r256 end_line 2549
+w4x-i8ckpt-tp4-ep.sg warm_line 3093
+w4x-i8ckpt-tp4-ep.sg end_line 3638
+w4x-i8ckpt-tp4-ep gsm gsm8k amd/gemma-4-26B-A4B-it-w8a8-llmcompressor: 0.9613 on 1319 in 115.4 s
+w4x-i8ckpt-tp4-ep done
+w4x-int8all-tp4-ep-q startup_s 286
+w4x-int8all-tp4-ep-q gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9621 on 1319 in 117.1 s
+w4x-int8all-tp4-ep-q done
+w4x-tp4-ep-q startup_s 706
+w4x-tp4-ep-q gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9659 on 1319 in 160.5 s
+w4x-tp4-ep-q done
+w4x-fp8w8a16-tp4-ep startup_s 526
+w4x-fp8w8a16-tp4-ep.r256 warm_line 2016
+w4x-fp8w8a16-tp4-ep.r256 end_line 2564
+w4x-fp8w8a16-tp4-ep done
+w4x-int8all-tp4-ep-mtp1 startup_s 856
+w4x-int8all-tp4-ep-mtp1.r256 warm_line 4719
+w4x-int8all-tp4-ep-mtp1.r256 end_line 5269
+w4x-int8all-tp4-ep-mtp1.sg warm_line 5822
+w4x-int8all-tp4-ep-mtp1.sg end_line 6374
+w4x-int8all-tp4-ep-mtp1 done
+Q16DONE
+int8pr patch ok
+int8pr pytest no tests ran in 0.00s
+w4x-i8native-tp4-ep startup_s 300
+w4x-i8native-tp4-ep.r256 warm_line 2003
+w4x-i8native-tp4-ep.r256 end_line 2546
+w4x-i8native-tp4-ep gsm gsm8k amd/gemma-4-26B-A4B-it-w8a8-llmcompressor: 0.9621 on 1319 in 115.3 s
+w4x-i8native-tp4-ep done
+Q18DONE
+int8pr pytest2 sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+Q1TDONE
+w4x-i8ckpt-tp4-ep-mtp2 startup_s 1021
+w4x-i8ckpt-tp4-ep-mtp2.r256 warm_line 4910
+w4x-i8ckpt-tp4-ep-mtp2.r256 end_line 5462
+w4x-i8ckpt-tp4-ep-mtp2.sg warm_line 6014
+w4x-i8ckpt-tp4-ep-mtp2.sg end_line 6564
+w4x-i8ckpt-tp4-ep-mtp2 done
+w4x-i8ckpt-tp4-ep-mtp4 startup_s 946
+w4x-i8ckpt-tp4-ep-mtp4.r256 warm_line 5093
+w4x-i8ckpt-tp4-ep-mtp4.r256 end_line 5644
+w4x-i8ckpt-tp4-ep-mtp4.sg warm_line 6194
+w4x-i8ckpt-tp4-ep-mtp4.sg end_line 6744
+w4x-i8ckpt-tp4-ep-mtp4 done
+Q1BDONE
+w4x-bf16-tp4-ep-q startup_s 255
+w4x-bf16-tp4-ep-q gsm gsm8k google/gemma-4-26B-A4B-it: 0.9666 on 1319 in 136.6 s
+w4x-bf16-tp4-ep-q done
+w4x-int8all-tp4-ep-mtp2 startup_s 946
+w4x-int8all-tp4-ep-mtp2.r256 warm_line 4926
+w4x-int8all-tp4-ep-mtp2.r256 end_line 5488
+w4x-int8all-tp4-ep-mtp2.sg warm_line 6052
+w4x-int8all-tp4-ep-mtp2.sg end_line 6616
+w4x-int8all-tp4-ep-mtp2 done
+w4x-int8all-tp4-ep-mtp4 startup_s 886
+w4x-int8all-tp4-ep-mtp4.r256 warm_line 5096
+w4x-int8all-tp4-ep-mtp4.r256 end_line 5655
+w4x-int8all-tp4-ep-mtp4.sg warm_line 6215
+w4x-int8all-tp4-ep-mtp4.sg end_line 6775
+w4x-int8all-tp4-ep-mtp4 done
+Q1CDONE
+w4x-fp8-prof startup_s 300
+w4x-fp8-prof prof 4.4G
+w4x-fp8-prof done
+w4x-i8-prof startup_s 285
+w4x-i8-prof prof 4.4G
+w4x-i8-prof done
+w4x-bf16-prof startup_s 255
+w4x-bf16-prof prof 1.5G
+w4x-bf16-prof done
+Q1PDONE
+int8pr-r pytest sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+Q1RDONE
+w4x-i8pr2-tp4-ep startup_s 466
+w4x-i8pr2-tp4-ep gsm gsm8k amd/gemma-4-26B-A4B-it-w8a8-llmcompressor: 0.9636 on 1319 in 117.0 s
+w4x-i8pr2-tp4-ep.r256 warm_line 3360
+w4x-i8pr2-tp4-ep.r256 end_line 3912
+w4x-i8pr2-tp4-ep done
+Q1EDONE
+w4k-i8-base startup_s 466
+w4k-i8-base.r256 warm_line 2016
+w4k-i8-base.r256 end_line 2569
+w4k-i8-base done
+w4k-i8-rpa8192x512 startup_s 450
+w4k-i8-rpa8192x512.r256 warm_line 2015
+w4k-i8-rpa8192x512.r256 end_line 2566
+w4k-i8-rpa8192x512 done
+w4k-i8-topk128 done (moved to flex)
+w4k-i8-rpa1024x512 done (moved to flex)
+w4k-i8-rpa2048x256 done (moved to flex)
+w4k-i8-mml1k startup_s 451
+w4k-i8-mml1k.r256 warm_line 2017
+w4k-i8-mml1k.r256 end_line 2567
+w4k-i8-mml1k done
+w4k-i8-skippad startup_s 466
+w4k-i8-skippad.r256 warm_line 2014
+w4k-i8-skippad.r256 end_line 2565
+w4k-i8-skippad done
+Q1KDONE
+w4k-i8-rpa startup_s 285
+w4k-i8-rpa gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9629 on 1319 in 65.8 s
+w4k-i8-rpa.sg warm_line 3345
+w4k-i8-rpa.sg end_line 3902
+w4k-i8-rpa done
+w4k-i8-rpa-mtp1 startup_s 841
+w4k-i8-rpa-mtp1.r256 warm_line 4725
+w4k-i8-rpa-mtp1.r256 end_line 5285
+w4k-i8-rpa-mtp1.sg warm_line 5849
+w4k-i8-rpa-mtp1.sg end_line 6416
+w4k-i8-rpa-mtp1 done
+w4k-bf16-rpa startup_s 390
+w4k-i8-fix-mtp7 done (skipped: credit)
+w4k-bf16-rpa.r256 warm_line 2047
+w4k-bf16-rpa.r256 end_line 2601
+w4k-bf16-rpa done
+Q1MDONE
+w4k-i8-fix-mtp1-sv startup_s 856
+w4k-i8-fix-mtp1-sv gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9644 on 1319 in 49.4 s
+w4k-i8-fix-mtp1-sv.r256 warm_line 6064
+w4k-i8-fix-mtp1-sv.r256 end_line 6622
+w4k-i8-fix-mtp1-sv done

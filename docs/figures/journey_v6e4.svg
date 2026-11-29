@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="280.8pt" viewBox="0 0 576 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T07:22:51.934954</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 576 280.8 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 195.84 269.568 
+L 518.4 269.568 
+L 518.4 67.392 
+L 195.84 67.392 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: end; fill: #16161d" x="187.84" y="97.43775" transform="rotate(-0 187.84 97.43775)">Stock: FP8 checkpoint</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: end; fill: #16161d" x="187.84" y="147.98175" transform="rotate(-0 187.84 147.98175)">INT8 weights (#3871, #3872)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: end; fill: #16161d" x="187.84" y="198.52575" transform="rotate(-0 187.84 198.52575)">Attention decode block fix</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'Geist'; text-anchor: end; fill: #16161d" x="187.84" y="249.06975" transform="rotate(-0 187.84 249.06975)">Skip padded tokens, exact top-k sampler</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 195.84 84.744 
+L 315.891392 84.744 
+Q 315.891392 84.744 315.891392 84.744 
+L 315.891392 100.584 
+Q 315.891392 100.584 315.891392 100.584 
+L 195.84 100.584 
+Q 195.84 100.584 195.84 100.584 
+L 195.84 84.744 
+Q 195.84 84.744 195.84 84.744 
+z
+" clip-path="url(#p512fb64b20)" style="fill: #a1a1aa"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #16161d" x="323.891392" y="96.0365" transform="rotate(-0 323.891392 96.0365)">2,336</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 195.84 135.288 
+L 357.827152 135.288 
+Q 357.827152 135.288 357.827152 135.288 
+L 357.827152 151.128 
+Q 357.827152 151.128 357.827152 151.128 
+L 195.84 151.128 
+Q 195.84 151.128 195.84 151.128 
+L 195.84 135.288 
+Q 195.84 135.288 195.84 135.288 
+z
+" clip-path="url(#p512fb64b20)" style="fill: #4f46e5"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #16161d" x="365.827152" y="146.5805" transform="rotate(-0 365.827152 146.5805)">3,152  1.3x</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 195.84 185.832 
+L 449.561627 185.832 
+Q 449.561627 185.832 449.561627 185.832 
+L 449.561627 201.672 
+Q 449.561627 201.672 449.561627 201.672 
+L 195.84 201.672 
+Q 195.84 201.672 195.84 201.672 
+L 195.84 185.832 
+Q 195.84 185.832 195.84 185.832 
+z
+" clip-path="url(#p512fb64b20)" style="fill: #4f46e5"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #16161d" x="457.561627" y="197.1245" transform="rotate(-0 457.561627 197.1245)">4,937  2.1x</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 195.84 236.376 
+L 483.84 236.376 
+Q 483.84 236.376 483.84 236.376 
+L 483.84 252.216 
+Q 483.84 252.216 483.84 252.216 
+L 195.84 252.216 
+Q 195.84 252.216 195.84 252.216 
+L 195.84 236.376 
+Q 195.84 236.376 195.84 236.376 
+z
+" clip-path="url(#p512fb64b20)" style="fill: #4f46e5"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #16161d" x="491.84" y="247.6685" transform="rotate(-0 491.84 247.6685)">5,604  2.4x</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'Geist'; text-anchor: start; fill: #16161d" x="6.912" y="23.1" transform="rotate(-0 6.912 23.1)">From 2,336 to 5,604 tokens/s on the same four chips</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 10.5px; font-family: 'Geist'; text-anchor: start; fill: #4a4a57" x="6.912" y="37.2285" transform="rotate(-0 6.912 37.2285)">v6e-4, TP=4 + EP, output tokens/s at 64 concurrent requests, 256-token prompts, 128 output tokens</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p512fb64b20">
+   <rect x="195.84" y="67.392" width="322.56" height="202.176"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,317 @@
+cfg	category	kind	signature	source	n_per_step	us_per_step	pct_cycle	avg_us	est_tflops	est_gbps
+fp8_c64	attn_kernel	RPAd-p_256-bq_1_1-bkv_8192_8192-sw_1024	(bf16[2,64,1,2,256], f8e4m3fn[14156,256,1,4,256]) custom-call(s32[256] %args_0_.120, s32[8192] %broa	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1925	25.0	7293.49	31.43	291.739	0.0	0.0
+fp8_c64	moe_gmm	gmm_v2-g_32-m_512-k_2816-act_gelu_tanh-n_1536-tm_512-tk_2816	bf16[512,768] <- s32[32],s32[1],bf16[512,2816],f8e4m3fn[32,2816,1536]	vllm_torchtpu/kernels/megablox/gmm_v2.py:1420	30.0	2234.59	9.63	74.486	59.46	1890.8
+fp8_c64	attn_kernel	RPAd-p_256-bq_1_1-bkv_8192_8192	(bf16[1,64,2,2,512], f8e4m3fn[7078,256,1,4,512]) custom-call(s32[256] %args_0_.120, s32[8192] %args_	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1925	5.0	1531.16	6.6	306.232	0.0	0.0
+fp8_c64	dense_linear	fusion	bf16[64,2048] <- f8e4m3fn[64,2816],f8e4m3fn[2816,2048],f32[2048],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	25.0	1413.88	6.09	56.555	13.06	109.9
+fp8_c64	dense_linear	fusion	bf16[64,1056] <- f8e4m3fn[64,2816],f8e4m3fn[2816,1056],f32[1056],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	30.0	1370.75	5.91	45.692	8.33	72.1
+fp8_c64	sampling	fusion	bf16[64] <- bf16[64,262144],f32[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:238	31.0	1204.88	5.19	38.867	1.73	863.3
+fp8_c64	dense_linear	fusion	bf16[64,2816] <- f8e4m3fn[64,1024],f8e4m3fn[1024,2816],f32[2816],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	25.0	1144.56	4.93	45.782	8.07	72.5
+fp8_c64	moe_gmm	gmm_v2-g_32-m_512-k_768-act_None-n_2816-tm_512-tk_768-tn_281	bf16[512,2816] <- s32[32],s32[1],bf16[512,768],f8e4m3fn[32,768,2816]	vllm_torchtpu/kernels/megablox/gmm_v2.py:1420	30.0	1098.12	4.73	36.604	60.5	1990.0
+fp8_c64	sampling	fusion	(u32[64], u32[64]) <- f32[64],bf16[64,262144],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:195	31.0	1018.44	4.39	32.853	7.66	1021.4
+fp8_c64	collectives	all-reduce	(bf16[64,2816], bf16[64,2816]) <- bf16[64,2816],bf16[64,2816]	torch/_library/autograd.py:41	30.0	705.55	3.04	23.518	0.02	61.3
+fp8_c64	dense_linear	fusion	bf16[64,3072] <- f8e4m3fn[64,2816],f8e4m3fn[2816,3072],f32[3072],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	5.0	525.02	2.26	105.005	10.55	88.0
+fp8_c64	dense_linear	fusion	bf16[64,2816] <- f8e4m3fn[64,528],f8e4m3fn[528,2816],f32[2816],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	30.0	369.34	1.59	12.311	15.5	153.7
+fp8_c64	dense_linear	fusion	bf16[64,2816] <- f8e4m3fn[64,2048],f8e4m3fn[2048,2816],f32[2816],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:109	5.0	366.17	1.58	73.234	10.09	85.6
+fp8_c64	collectives	distributed_all_reduce	bf16[64,2816] <- bf16[64,2816]	torch/_library/autograd.py:41	31.0	298.76	1.29	9.637	0.02	74.8
+fp8_c64	lm_head_logits	fusion	bf16[64,65536] <- bf16[64,2816],bf16[65536,2816]	vllm/model_executor/layers/utils.py:90	1.0	237.76	1.02	237.761	99.35	1589.2
+fp8_c64	dense_actquant	abs_reduce_fusion	bf16[64] <- f32[2816],f32[64],bf16[64,2816]	vllm_torchtpu/kernels/quantized_matmul/util.py:305	59.0	182.3	0.79	3.09	0.52	120.4
+fp8_c64	lm_head_logits	distributed_all_gather_into_tensor	bf16[256,65536] <- bf16[64,65536]	torch/_library/autograd.py:41	1.0	137.26	0.59	137.265	0.0	305.6
+fp8_c64	sampling	iota_reduce_fusion	(bf16[64], u32[64], u32[64]) <- f32[64,262144],bf16[64,262144],bf16[64,262144],f32[64]	vllm_torchtpu/runner/tpu_runner.py:9101	1.0	120.0	0.52	120.005	6.01	1118.4
+fp8_c64	moe_glue	convert_reduce_fusion	bf16[64,2816] <- bf16[512,2816],pred[64,8],bf16[64,8]	vllm_torchtpu/layers/core/fused_moe_gmm.py:663	30.0	104.82	0.45	3.494	3.25	928.9
+fp8_c64	moe_glue	gather_fusion	bf16[512] <- bf16[128],s32[1024]	vllm/model_executor/models/gemma4.py:240	30.0	100.96	0.44	3.365	0.0	1.2
+fp8_c64	moe_glue	gather_fusion	f32[512] <- f32[64,128],s32[512]	vllm/model_executor/models/gemma4.py:237	30.0	99.07	0.43	3.302	0.0	2.5
+fp8_c64	moe_glue	gather_fusion	bf16[512,2816] <- bf16[64,2816],s32[1024]	vllm_torchtpu/layers/core/fused_moe_gmm.py:486	30.0	94.38	0.41	3.146	0.0	1833.8
+fp8_c64	moe_glue	gather_fusion	bf16[512,2816] <- bf16[512,2816],s32[1024]	vllm_torchtpu/layers/core/fused_moe_gmm.py:658	30.0	87.2	0.38	2.907	0.0	1984.7
+fp8_c64	moe_glue	topk	(bf16[64,128], s32[64,128]) <- bf16[64,128],s32[64,128]	vllm/model_executor/models/gemma4.py:227	30.0	80.88	0.35	2.696	0.04	36.5
+fp8_c64	moe_glue	scatter_custom_fusion	s32[512] <- s32[512],s32[512],s32[]	vllm_torchtpu/layers/core/fused_moe_gmm.py:411	30.0	76.42	0.33	2.547	0.0	0.8
+fp8_c64	dense_actquant	clamp_convert_fusion	(f8e4m3fn[64,2816], bf16[64,2816]) <- f32[64],f32[2816],f32[64],bf16[64,2816]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	30.0	66.85	0.29	2.228	0.81	414.8
+fp8_c64	dense_actquant	clamp_convert_fusion	f8e4m3fn[64,2816] <- f32[64],f32[2816],f32[64],bf16[64,2816]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	30.0	65.47	0.28	2.182	0.67	253.1
+fp8_c64	attn_glue	copy	f8e4m3fn[64,2,512] <- f8e4m3fn[64,2,512]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1153	25.0	53.15	0.23	2.126	0.0	61.7
+fp8_c64	sampling	bitcast-convert_add_fusion	f32[64,262144] <- u32[64,262144]		1.0	42.78	0.18	42.776	1.57	3137.7
+fp8_c64	dense_actquant	abs_reduce_fusion	(bf16[64], f32[64,2,1,2,256]) <- bf16[2,64,1,2,256]	vllm_torchtpu/kernels/quantized_matmul/util.py:305	25.0	39.43	0.17	1.577	0.25	249.4
+fp8_c64	sampling	fusion	(bf16[64], bf16[64,262144]) <- f32[64],f32[64],f32[64],pred[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:238	1.0	39.28	0.17	39.28	7.26	1708.5
+fp8_c64	sampling	fusion	(u32[64], u32[64]) <- bf16[64,262144],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:195	1.0	36.54	0.16	36.545	6.89	918.2
+fp8_c64	other_elementwise	fusion	f32[64] <- bf16[64,2816]	vllm_torchtpu/layers/adapter/ir_ops.py:56	90.0	30.11	0.13	0.335	1.62	1078.3
+fp8_c64	attn_glue	pad_maximum_fusion	f8e4m3fn[64,2,512] <- f8e4m3fn[64,2,256],f8e4m3fn[64,2,256]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1153	25.0	26.27	0.11	1.051	0.25	124.7
+fp8_c64	attn_kernel	RPAm-p_256-bq_32_32-bkv_1024_512-sw_1024	(bf16[2,64,1,2,256], f8e4m3fn[14156,256,1,4,256]) custom-call(s32[256] %args_0_.120, s32[8192] %broa	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1925	25.0	26.02	0.11	1.041	0.0	0.0
+fp8_c64	sampling	fusion	f32[64] <- f32[64],f32[64],pred[64],bf16[64,262144]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:232	1.0	25.13	0.11	25.13	8.01	1335.3
+fp8_c64	other_elementwise	fusion	f32[64,4] <- bf16[64,6,512]	vllm_torchtpu/layers/adapter/ir_ops.py:56	5.0	24.02	0.1	4.804	0.08	54.8
+fp8_c64	other_copies	copy_	f32[2816] <- bf16[2816]	vllm_torchtpu/layers/adapter/ir_ops.py:59	211.0	21.94	0.09	0.104	0.03	162.5
+fp8_c64	lm_head_logits	copy	bf16[4,8,8,65536] <- bf16[4,8,8,65536]	vllm/model_executor/layers/logits_processor.py:117	1.0	21.76	0.09	21.756	0.0	3084.6
+fp8_c64	other_elementwise	fusion	(f32[64], bf16[64,2816]) <- bf16[],bf16[64,2816],f32[2816],f32[64]	vllm_torchtpu/layers/adapter/ir_ops.py:56	29.0	21.52	0.09	0.742	6.56	1990.0
+fp8_c64	attn_glue	reshape_reshape	f8e4m3fn[64,1,4,256] <- f8e4m3fn[64,2,512]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1162	25.0	21.38	0.09	0.855	0.0	153.3
+fp8_c64	dense_actquant	clamp_convert_fusion	f8e4m3fn[64,1024] <- f32[64,1024],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	25.0	20.77	0.09	0.831	0.24	394.8
+fp8_c64	sampling	fusion	bf16[64] <- f32[64],pred[64],bf16[64,262144],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:232	1.0	20.28	0.09	20.276	8.27	1654.9
+fp8_c64	sampling	rng-bit-generator	u32[64,262144] <- u64[2]		1.0	19.44	0.08	19.444	0.0	3451.3
+fp8_c64	attn_glue	pad_bitcast_fusion.args_8_	f8e4m3fn[64,1,4,512] <- f8e4m3fn[64,2,512]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1162	5.0	17.92	0.08	3.584	0.0	54.9
+fp8_c64	attn_glue	copy_bitcast_fusion.args_7_	bf16[2,64,1,2,256] <- bf16[64,2,1,2,128],bf16[64,2,1,2,128]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1211	25.0	17.42	0.08	0.697	0.38	376.1
+fp8_c64	dense_actquant	clamp_convert_fusion	f8e4m3fn[64,528] <- bf16[64,528],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	30.0	17.17	0.07	0.572	0.24	177.5
+fp8_c64	moe_glue	fusion	(bf16[64], bf16[64,128]) <- bf16[128,2816],bf16[64,2816],f32[64],bf16[2816]	vllm/model_executor/parameter.py:125	30.0	16.74	0.07	0.558	85.94	1978.2
+fp8_c64	dense_actquant	abs_reduce_fusion	(bf16[64], bf16[64,528]) <- bf16[64,1056]	vllm_torchtpu/kernels/quantized_matmul/util.py:305	30.0	16.06	0.07	0.535	1.14	379.1
+fp8_c64	lm_head_logits	tanh_multiply_fusion	bf16[256,65536] <- bf16[256,65536]	vllm/model_executor/layers/logits_processor.py:117	1.0	15.65	0.07	15.648	8.58	4288.6
+fp8_c64	other_elementwise	fusion	f32[64] <- f32[2816],f32[64],bf16[64,2816],f32[2816]	vllm_torchtpu/layers/adapter/ir_ops.py:56	29.0	14.55	0.06	0.502	5.39	1483.3
+fp8_c64	other_elementwise	fusion	(f32[64], bf16[64,2816]) <- bf16[64,2816],f32[2816],f32[64],bf16[64,2816]	vllm_torchtpu/layers/adapter/ir_ops.py:56	29.0	12.75	0.05	0.44	4.92	2486.7
+fp8_c64	moe_glue	convolution_bitcast_fusion	f32[1,513,33] <- s32[512],bf16[512,512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:279	30.0	12.49	0.05	0.416	41.73	1427.2
+fp8_c64	attn_glue	clamp_convert_fusion	f8e4m3fn[64,2,256] <- f32[64,2],bf16[64,2,256]	vllm_torchtpu/layers/core/quantization.py:89	25.0	11.64	0.05	0.466	0.42	212.2
+fp8_c64	moe_glue	convert_reduce_fusion	(u32[64,128], u32[64,128]) <- u32[64,8],pred[64,8]	vllm/model_executor/models/gemma4.py:231	30.0	11.12	0.05	0.371	1.3	183.6
+fp8_c64	moe_glue	reshape	s32[512] <- s32[64,8]	vllm/model_executor/models/gemma4.py:240	30.0	11.01	0.05	0.367	0.0	11.2
+fp8_c64	attn_glue	clamp_convert_fusion	f8e4m3fn[64,2,256] <- bf16[64,2,128],bf16[64,2,128]	vllm_torchtpu/layers/core/quantization.py:89	25.0	9.7	0.04	0.388	0.59	253.4
+fp8_c64	moe_glue	reshape	s32[512] <- s32[64,8]	vllm_torchtpu/layers/core/fused_moe_gmm.py:359	30.0	8.53	0.04	0.284	0.0	14.4
+fp8_c64	dense_actquant	abs_reduce_fusion	bf16[64] <- bf16[1,64,2,2,512]	vllm_torchtpu/kernels/quantized_matmul/util.py:305	5.0	7.88	0.03	1.575	0.42	166.5
+fp8_c64	dense_actquant	clamp_convert_fusion	f8e4m3fn[64,2048] <- f32[64,2048],f32[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	5.0	7.73	0.03	1.546	0.25	424.0
+fp8_c64	other_elementwise	gather_fusion	bf16[64,2816] <- bf16[65536,2816],s32[1024]	vllm/model_executor/layers/vocab_parallel_embedding.py:87	1.0	7.31	0.03	7.309	0.0	98.7
+fp8_c64	attn_kernel	RPAm-p_256-bq_32_32-bkv_1024_512	(bf16[1,64,2,2,512], f8e4m3fn[7078,256,1,4,512]) custom-call(s32[256] %args_0_.120, s32[8192] %args_	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1925	5.0	6.72	0.03	1.344	0.0	0.0
+fp8_c64	other_copies	as_strided	bf16[64,6,512] <- bf16[64,3072]	vllm_torchtpu/layers/adapter/ir_ops.py:69	5.0	6.53	0.03	1.307	0.0	601.8
+fp8_c64	moe_glue	fusion	(f32[64], f32[64,128]) <- f32[64],f32[64],bf16[64,128],u32[64,128]	vllm/model_executor/models/gemma4.py:233	30.0	6.45	0.03	0.215	1.6	537.2
+fp8_c64	dense_actquant	reshape	f32[64,1024] <- f32[64,2,1,2,256]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	25.0	6.4	0.03	0.256	0.0	2047.2
+fp8_c64	moe_glue	fusion	f32[64] <- f32[64],bf16[64,128]	vllm/model_executor/models/gemma4.py:228	30.0	6.32	0.03	0.211	0.12	80.2
+fp8_c64	other_elementwise	fusion	f32[64,2] <- bf16[64,2,256]	vllm_torchtpu/layers/adapter/ir_ops.py:56	48.0	6.03	0.03	0.126	0.78	525.9
+fp8_c64	other_copies	copy	bf16[8,8,8,256] <- bf16[8,8,8,256]		25.0	5.75	0.02	0.23	0.0	2278.8
+fp8_c64	attn_glue	pad_maximum_fusion	f8e4m3fn[64,1,1024] <- f8e4m3fn[64,1,512],f8e4m3fn[64,1,512]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1153	5.0	5.28	0.02	1.056	0.25	124.2
+fp8_c64	other_copies	copy_	f32[512] <- bf16[512]	vllm_torchtpu/layers/adapter/ir_ops.py:59	10.0	4.95	0.02	0.495	0.0	6.2
+fp8_c64	dense_actquant	reshape	f32[64,2048] <- bf16[1,64,2,2,512]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	5.0	4.9	0.02	0.98	0.0	802.8
+fp8_c64	other_elementwise	custom-call	u32[] <- s64[]		5.0	4.61	0.02	0.921	0.0	0.0
+fp8_c64	other_elementwise	fusion	f32[64,4] <- bf16[64,8,256]	vllm_torchtpu/layers/adapter/ir_ops.py:56	25.0	4.56	0.02	0.182	1.08	724.8
+fp8_c64	attn_glue	pad_maximum_fusion.args_7_	bf16[1,64,2,2,512] <- bf16[1,64,2,2,256],bf16[1,64,2,2,256]	vllm/model_executor/layers/rotary_embedding/common.py:168	5.0	4.47	0.02	0.894	0.59	586.2
+fp8_c64	attn_glue	fusion	f32[64,4,256] <- f32[256],f32[64,4],bf16[64,8,256]	vllm/model_executor/layers/rotary_embedding/common.py:153	25.0	4.28	0.02	0.171	1.91	2307.7
+fp8_c64	moe_glue	fusion	f32[33] <- f32[33]	vllm_torchtpu/layers/core/fused_moe_gmm.py:287	30.0	4.27	0.02	0.142	0.04	1.9
+fp8_c64	moe_glue	slice_reduce_fusion	f32[33] <- f32[1,513,33]	vllm_torchtpu/layers/core/fused_moe_gmm.py:280	30.0	4.2	0.02	0.14	0.0	1.9
+fp8_c64	moe_glue	fusion	f32[512] <- f32[1,513,33],s32[512],f32[33]	vllm_torchtpu/layers/core/fused_moe_gmm.py:317	30.0	4.09	0.02	0.136	0.74	526.6
+fp8_c64	other_elementwise	fusion	(bf16[64,2,256], bf16[64,2,256]) <- bf16[64,8,256]	vllm_torchtpu/layers/adapter/ir_ops.py:69	25.0	3.48	0.01	0.139	0.0	1882.7
+fp8_c64	attn_glue	reshape	f8e4m3fn[64,2,512] <- f8e4m3fn[64,1,1024]	vllm_torchtpu/kernels/ragged_paged_attention/v3/kernel.py:1153	5.0	3.34	0.01	0.668	0.0	196.2
+fp8_c64	moe_glue	reshape	s32[512] <- s32[64,8,1]	vllm/model_executor/models/gemma4.py:237	30.0	3.27	0.01	0.109	0.0	37.6
+fp8_c64	moe_glue	reshape	bf16[64,8] <- bf16[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:739	30.0	3.19	0.01	0.106	0.0	19.2
+fp8_c64	attn_glue	fusion	(f32[64,512], f8e4m3fn[64,1,512]) <- f32[512],f32[64],bf16[64,3072],f32[64]	vllm/model_executor/layers/rotary_embedding/common.py:153	5.0	3.08	0.01	0.617	0.58	482.3
+fp8_c64	attn_glue	fusion	f32[64,2,256] <- f32[256],f32[64,2],bf16[64,2,256]	vllm/model_executor/layers/rotary_embedding/common.py:153	25.0	2.78	0.01	0.111	1.47	1780.7
+fp8_c64	other_copies	copy-done	bf16[128] <- bf16[128],bf16[128],u32[]		30.0	2.69	0.01	0.09	0.0	3.1
+fp8_c64	other_elementwise	subtract_convert_fusion	(bf16[64,4,128], bf16[64,4,128]) <- f32[64,4,256],f32[64,128],f32[64,128]		25.0	2.69	0.01	0.107	2.44	4268.5
+fp8_c64	moe_glue	broadcast_divide_fusion	f32[64,128] <- f32[64,128],f32[64]	vllm/model_executor/models/gemma4.py:235	30.0	2.62	0.01	0.087	0.09	753.6
+fp8_c64	other_elementwise	add_rsqrt_fusion	f32[64] <- f32[64]	vllm_torchtpu/layers/adapter/ir_ops.py:57	191.0	2.54	0.01	0.013	0.01	38.5
+fp8_c64	attn_glue	broadcast_multiply_fusion.args_1_	s32[8192] <- s32[8192]	vllm_torchtpu/layers/adapter/attention.py:322	5.0	2.38	0.01	0.476	0.02	137.8
+fp8_c64	other_copies	copy-start	(bf16[2816], bf16[2816], u32[]) <- bf16[2816]		230.0	2.08	0.01	0.009	0.0	1865.3
+fp8_c64	attn_glue	gather_fusion	bf16[64,512] <- bf16[262144,512],s32[1024]	vllm_torchtpu/layers/adapter/rotary_embedding.py:101	1.0	1.95	0.01	1.955	0.0	67.2
+fp8_c64	attn_glue	clamp_convert_fusion	f8e4m3fn[64,1,512] <- bf16[64,1,256],bf16[64,1,256]	vllm_torchtpu/layers/core/quantization.py:89	5.0	1.95	0.01	0.391	0.59	251.7
+fp8_c64	dense_actquant	copy	f32[64,2,1,2,256] <- f32[64,2,1,2,256]	vllm_torchtpu/kernels/quantized_matmul/util.py:315	25.0	1.9	0.01	0.076	0.0	6892.6
+fp8_c64	attn_glue	gather_fusion	bf16[64,256] <- bf16[262144,256],s32[1024]	vllm_torchtpu/layers/adapter/rotary_embedding.py:101	1.0	1.81	0.01	1.813	0.0	36.3
+fp8_c64	sampling	scatter_fusion	s32[64] <- s32[64],s32[64],s32[64]	vllm_torchtpu/runner/tpu_runner.py:419	0.99	1.54	0.01	1.556	0.0	0.7
+fp8_c64	sampling	compare_bitcast_fusion	pred[64] <- bf16[64,1]	vllm_torchtpu/runner/tpu_runner.py:9085	1.0	1.5	0.01	1.495	0.0	0.1
+fp8_c64	attn_glue	fusion	(s32[8192], s32[8192], s32[8192], s32[8192], s32[8192], /*index=5*/s32[8192]) <- s32[49152]	vllm_torchtpu/layers/core/attention_metadata.py:251	1.0	1.42	0.01	1.425	0.0	276.0
+fp8_c64	attn_glue	fusion	f32[64,4,512] <- f32[512],f32[64,4],bf16[64,6,512]	vllm/model_executor/layers/rotary_embedding/common.py:153	5.0	1.21	0.01	0.242	2.71	3261.9
+fp8_c64	other_elementwise	fusion	bf16[64,2816] <- f32[2816],f32[64],bf16[],bf16[64,2816]	vllm_torchtpu/layers/adapter/ir_ops.py:70	1.0	1.08	0.0	1.083	2.5	1019.7
+fp8_c64	other_elementwise	custom-call	u32[8,1] <- s64[8,1]		2.0	1.04	0.0	0.521	0.0	0.0
+fp8_c64	other_elementwise	subtract_convert_fusion	(bf16[64,4,256], bf16[64,4,256]) <- f32[64,4,512],f32[64,256],f32[64,256]		5.0	0.9	0.0	0.181	2.9	5072.7
+fp8_c64	dense_actquant	compare_select_fusion	f32[64] <- bf16[64]	vllm_torchtpu/kernels/quantized_matmul/util.py:312	120.0	0.89	0.0	0.007	0.03	51.9
+fp8_c64	sampling	custom-call	u64[2] <- u32[2],u32[2]		2.0	0.82	0.0	0.412	0.0	0.0
+fp8_c64	other_elementwise	as_strided	s64[8] <- u32[8],u32[8]		1.0	0.82	0.0	0.819	0.0	0.0
+fp8_c64	sampling	argmax	s64[64,1] <- u32[64,1],u32[64,1]	vllm_torchtpu/runner/tpu_runner.py:9101	1.0	0.81	0.0	0.813	0.0	0.0
+fp8_c64	other_elementwise	add_rsqrt_fusion	f32[64,2] <- f32[64,2]	vllm_torchtpu/layers/adapter/ir_ops.py:57	50.0	0.76	0.0	0.015	0.02	67.4
+fp8_c64	sampling	fusion	bf16[64] <- bf16[64,1]	vllm_torchtpu/runner/tpu_runner.py:9062	1.0	0.7	0.0	0.701	0.0	0.4
+fp8_c64	other_elementwise	subtract_convert_fusion	(bf16[64,2,128], bf16[64,2,128]) <- f32[64,2,256],f32[64,128],f32[64,128]		25.0	0.7	0.0	0.028	4.68	9364.1
+fp8_c64	other_elementwise	fusion	(f32[64], f32[64]) <- bf16[64,3072]	vllm_torchtpu/layers/adapter/ir_ops.py:56	5.0	0.68	0.0	0.137	1.43	961.0
+fp8_c64	other_copies	copy-done	bf16[2816] <- bf16[2816],bf16[2816],u32[]		230.0	0.65	0.0	0.003	0.0	2001.6
+fp8_c64	sampling	gather_fusion	s32[64] <- s32[64],s32[1024]	vllm_torchtpu/runner/tpu_runner.py:417	0.99	0.63	0.0	0.634	0.0	1.2
+fp8_c64	sampling	gather_fusion	u32[64] <- u32[64],s32[1024]	vllm_torchtpu/runner/tpu_runner.py:416	0.99	0.63	0.0	0.633	0.0	1.2
+fp8_c64	lm_head_logits	gather_fusion	bf16[64,2816] <- bf16[64,2816],s32[1024]	vllm_torchtpu/runner/tpu_runner.py:8969	1.0	0.63	0.0	0.627	0.0	1151.1
+fp8_c64	attn_glue	cat	bf16[1,64,2,2,256] <- bf16[64,4,256]	vllm/model_executor/layers/rotary_embedding/common.py:168	10.0	0.6	0.0	0.06	0.0	4386.4
+fp8_c64	moe_glue	broadcast_compare_fusion	(pred[64,8], s32[64,8], pred[64,8]) <- s32[],s32[64,128]	vllm_torchtpu/layers/core/fused_moe_gmm.py:369	30.0	0.59	0.0	0.02	0.28	259.2
+fp8_c64	other_elementwise	or_convert_fusion	s32[64] <- s32[64],u32[],u32[],u32[]	vllm/model_executor/layers/vocab_parallel_embedding.py:87	1.0	0.55	0.0	0.548	0.01	1.0
+fp8_c64	sampling	bitcast-convert_negate_fusion	(f32[64], s32[64]) <- u32[64],s32[64,1],u32[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:194	1.0	0.53	0.0	0.53	0.0	2.4
+fp8_c64	lm_head_logits	pad_clamp_fusion	s32[1024] <- s32[64]	vllm_torchtpu/runner/tpu_runner.py:8969	1.0	0.52	0.0	0.524	0.0	8.3
+fp8_c64	sampling	uniform_	u32[2] <- u64[2]		1.0	0.52	0.0	0.522	0.0	0.0
+fp8_c64	other_elementwise	fusion	(f32[64], bf16[64,2816]) <- f32[2816],f32[64],bf16[64,2816],f32[2816]	vllm_torchtpu/layers/adapter/ir_ops.py:56	1.0	0.52	0.0	0.518	5.56	2131.5
+fp8_c64	sampling	copy	s32[64] <- s32[64]		0.99	0.52	0.0	0.522	0.0	1.0
+fp8_c64	other_elementwise	fusion	(f32[64], bf16[64,2816]) <- bf16[64,2816],bf16[],f32[2816],f32[64]	vllm_torchtpu/layers/adapter/ir_ops.py:56	1.0	0.52	0.0	0.517	5.23	2115.3
+fp8_c64	sampling	copy-done	s32[64] <- s32[64],s32[64],u32[]		2.98	0.52	0.0	0.174	0.0	1.6
+fp8_c64	sampling	custom-call	u32[2] <- u64[2]		1.0	0.51	0.0	0.511	0.0	0.0
+fp8_c64	sampling	custom-call	u32[64] <- s64[64]		1.0	0.51	0.0	0.514	0.0	0.0
+fp8_c64	other_elementwise	add_rsqrt_fusion	f32[64,4] <- f32[64,4]	vllm_torchtpu/layers/adapter/ir_ops.py:57	30.0	0.51	0.0	0.017	0.03	119.9
+fp8_c64	sampling	bitcast-convert_negate_fusion	(f32[64], s32[64]) <- s32[64],u32[64],s32[64,1],u32[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:194	30.0	0.49	0.0	0.016	0.1	93.3
+fp8_c64	other_elementwise	fusion	f32[64] <- bf16[],bf16[64,2816],f32[2816],f32[64]	vllm_torchtpu/layers/adapter/ir_ops.py:56	1.0	0.48	0.0	0.485	5.21	1511.9
+fp8_c64	sampling	bitcast-convert_bitcast_fusion	(f32[64], s32[64,1]) <- s32[64,1],f32[64,1],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:239	29.0	0.48	0.0	0.017	0.07	69.5
+fp8_c64	other_copies	copy-start	(f32[2816], f32[2816], u32[]) <- f32[2816]		60.0	0.46	0.0	0.008	0.0	4416.7
+fp8_c64	other_elementwise	broadcast_209_args_6_.args_6_	s32[6] <- s32[]		1.0	0.45	0.0	0.447	0.0	0.1
+fp8_c64	other_copies	copy-start	(bf16[256], bf16[256], u32[]) <- bf16[256]		50.0	0.45	0.0	0.009	0.0	170.4
+fp8_c64	sampling	compare_bitcast_fusion	(pred[64], pred[64]) <- s32[64,1],f32[64,1]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:259	1.0	0.44	0.0	0.439	0.0	1.5
+fp8_c64	other_copies	copy-done	s32[1024] <- s32[1024],s32[1024],u32[]		1.0	0.44	0.0	0.436	0.0	9.4
+fp8_c64	moe_glue	bitcast_or_fusion	s32[64,8,1] <- s32[64,128]	vllm/model_executor/models/gemma4.py:237	30.0	0.43	0.0	0.014	0.25	287.0
+fp8_c64	lm_head_logits	copy-done	bf16[64,2816] <- bf16[64,2816],bf16[64,2816],u32[]		2.0	0.42	0.0	0.208	0.0	1733.6
+fp8_c64	moe_glue	fusion	bf16[64,8] <- bf16[64,8],s32[],s32[64,128]	vllm_torchtpu/layers/core/fused_moe_gmm.py:752	30.0	0.41	0.0	0.014	0.26	300.1
+fp8_c64	other_elementwise	broadcast_211_args_4_.args_4_	s32[3] <- s32[]		1.0	0.39	0.0	0.394	0.0	0.0
+fp8_c64	other_elementwise	broadcast_210_args_5_.args_5_	s32[4] <- s32[]		1.0	0.39	0.0	0.393	0.0	0.1
+fp8_c64	other_copies	copy-done	s32[512] <- s32[512],s32[512],u32[]		1.0	0.39	0.0	0.391	0.0	5.3
+fp8_c64	dense_actquant	abs_reduce_fusion	bf16[64] <- f32[2816],f32[64],bf16[64,2816],bf16[]	vllm_torchtpu/kernels/quantized_matmul/util.py:305	1.0	0.36	0.0	0.357	6.56	1041.5
+fp8_c64	moe_glue	broadcast_divide_fusion	f32[64] <- f32[64]	vllm/model_executor/models/gemma4.py:228	30.0	0.35	0.0	0.012	0.01	44.2
+fp8_c64	moe_glue	fusion	(s32[64,8], u32[64,8]) <- s32[64,128]	vllm/model_executor/models/gemma4.py:240	30.0	0.33	0.0	0.011	0.28	556.7
+fp8_c64	other_copies	copy-start	(f32[64,128], f32[64,128], u32[]) <- f32[64,128]		50.0	0.31	0.0	0.006	0.0	15609.4
+fp8_c64	moe_glue	reshape	s32[512] <- s32[64,8]	vllm_torchtpu/layers/core/fused_moe_gmm.py:361	1.0	0.3	0.0	0.298	0.0	13.8
+fp8_c64	other_copies	copy-start	(bf16[64,2816], bf16[64,2816], u32[]) <- bf16[64,2816]		60.0	0.29	0.0	0.005	0.0	223563.5
+fp8_c64	other_copies	copy-start	(f32[32,1,1,2816], f32[32,1,1,2816], u32[]) <- f32[32,1,1,2816]		30.0	0.28	0.0	0.009	0.0	117907.7
+fp8_c64	other_copies	copy-start	(f8e4m3fn[528,2816], f8e4m3fn[528,2816], u32[]) <- f8e4m3fn[528,2816]		30.0	0.27	0.0	0.009	0.0	489802.8
+fp8_c64	other_copies	copy-start	(f32[32,1,1,1536], f32[32,1,1,1536], u32[]) <- f32[32,1,1,1536]		30.0	0.27	0.0	0.009	0.0	64965.2
+fp8_c64	other_copies	copy-start	(f8e4m3fn[2816,1056], f8e4m3fn[2816,1056], u32[]) <- f8e4m3fn[2816,1056]		30.0	0.27	0.0	0.009	0.0	978745.9
+fp8_c64	other_copies	copy-start	(f32[1056], f32[1056], u32[]) <- f32[1056]		30.0	0.27	0.0	0.009	0.0	1390.5
+fp8_c64	other_copies	copy-start	(bf16[128,2816], bf16[128,2816], u32[]) <- bf16[128,2816]		30.0	0.27	0.0	0.009	0.0	238041.5
+fp8_c64	other_copies	copy-start	(bf16[128], bf16[128], u32[]) <- bf16[128]		30.0	0.27	0.0	0.009	0.0	86.6
+fp8_c64	other_elementwise	fusion	f32[64] <- bf16[64,2816],bf16[]	vllm_torchtpu/layers/adapter/ir_ops.py:56	1.0	0.26	0.0	0.259	4.86	1390.5
+fp8_c64	moe_glue	pad_clamp_fusion	s32[1024] <- s32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:486	30.0	0.26	0.0	0.009	0.12	721.7
+fp8_c64	moe_glue	pad_clamp_fusion	s32[1024] <- s32[512]	vllm/model_executor/models/gemma4.py:240	30.0	0.25	0.0	0.008	0.12	732.9
+fp8_c64	moe_glue	pad_clamp_fusion	s32[1024] <- s32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:658	30.0	0.25	0.0	0.008	0.12	734.3
+fp8_c64	other_elementwise	slice-start	((s8[5767168]), s8[4194304], s32[]) <- s8[5767168]		24.0	0.23	0.0	0.009	0.0	885947.9
+fp8_c64	other_copies	copy-start	(f32[2048], f32[2048], u32[]) <- f32[2048]		25.0	0.23	0.0	0.009	0.0	2712.8
+fp8_c64	moe_glue	compare_select_fusion	s32[512,1] <- s32[512,1]	vllm_torchtpu/layers/core/fused_moe_gmm.py:411	30.0	0.22	0.0	0.007	0.21	548.8
+fp8_c64	moe_glue	multiply_convert_fusion	bf16[512] <- f32[512],bf16[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:739	30.0	0.22	0.0	0.007	0.21	554.0
+fp8_c64	moe_glue	topk	s32[64,128] <- 	vllm/model_executor/models/gemma4.py:227	30.0	0.21	0.0	0.007	0.0	4785.8
+fp8_c64	other_copies	copy_	f32[256] <- bf16[256]	vllm_torchtpu/layers/adapter/ir_ops.py:59	50.0	0.21	0.0	0.004	0.06	364.6
+fp8_c64	moe_glue	fusion	bf16[512,512] <- s32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:275	1.0	0.19	0.0	0.188	2.79	2805.3
+fp8_c64	moe_glue	compare_select_fusion	s32[512] <- s32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:370	30.0	0.19	0.0	0.006	0.16	650.4
+fp8_c64	moe_glue	convert_element_type	s32[512] <- f32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:318	30.0	0.19	0.0	0.006	0.08	649.7
+fp8_c64	moe_glue	compare_select_fusion	s32[512] <- s32[512]	vllm_torchtpu/layers/core/fused_moe_gmm.py:486	30.0	0.19	0.0	0.006	0.25	654.2
+fp8_c64	other_copies	copy-start	(bf16[512,512], bf16[512,512], u32[]) <- bf16[512,512]		30.0	0.19	0.0	0.006	0.0	251345.1
+fp8_c64	moe_glue	convert_element_type	s32[33] <- f32[33]	vllm_torchtpu/layers/core/fused_moe_gmm.py:318	30.0	0.19	0.0	0.006	0.01	42.2
+fp8_c64	moe_glue	compare_select_fusion	f32[64] <- f32[64]	vllm/model_executor/models/gemma4.py:234	30.0	0.18	0.0	0.006	0.02	84.8
+fp8_c64	moe_glue	softmax	f32[64] <- bf16[64]	vllm/model_executor/models/gemma4.py:228	30.0	0.17	0.0	0.006	0.01	69.3
+fp8_c64	other_copies	copy-done	bf16[64,2816] <- bf16[64,2816],bf16[64,2816],u32[]		60.0	0.17	0.0	0.003	0.0	126579.8
+fp8_c64	other_copies	copy-done	f32[2816] <- f32[2816],f32[2816],u32[]		60.0	0.17	0.0	0.003	0.0	3958.5
+fp8_c64	other_elementwise	broadcast_select_fusion	bf16[64,2816] <- bf16[64,2816],pred[64]	vllm_torchtpu/__init__.py:2117	1.0	0.16	0.0	0.164	1.1	4387.3
+fp8_c64	other_copies	copy-done	f32[64,128] <- f32[64,128],f32[64,128],u32[]		50.0	0.15	0.0	0.003	0.0	11245.3
+fp8_c64	other_elementwise	fusion	(f32[64,2], f32[64,2]) <- bf16[64,2,256],bf16[64,2,256]	vllm_torchtpu/layers/adapter/ir_ops.py:56	1.0	0.14	0.0	0.145	1.36	913.5
+fp8_c64	sampling	fusion	s32[2048] fusion(s32[2048] %copy-done.2, s32[2048] %copy-done.1, u32[] %bitcast.63, u32[] %bitcast, 	vllm_torchtpu/runner/tpu_runner.py:418	0.0	0.14	0.0	34.689	0.01	0.7
+fp8_c64	sampling	fusion	s32[512] fusion(s32[512] %gather_fusion, s32[512] %copy-done.2, u32[] %bitcast.63, u32[] %bitcast, u	vllm_torchtpu/runner/tpu_runner.py:418	0.0	0.14	0.0	34.295	0.0	0.2
+fp8_c64	attn_glue	fusion	(bf16[64,1,256], bf16[64,1,256]) <- f32[64,512],bf16[64,512]	vllm/model_executor/layers/rotary_embedding/common.py:168	5.0	0.14	0.0	0.029	5.73	9164.7
+fp8_c64	other_copies	copy-done	bf16[256] <- bf16[256],bf16[256],u32[]		50.0	0.14	0.0	0.003	0.0	189.9
+fp8_c64	sampling	slice-start	((s8[33554432]), s8[4194304], s32[]) <- s8[33554432]		16.0	0.1	0.0	0.006	0.0	1324175.9
+fp8_c64	other_copies	copy-done	f8e4m3fn[2816,1056] <- f8e4m3fn[2816,1056],f8e4m3fn[2816,1056],u32[]		30.0	0.1	0.0	0.003	0.0	894214.8
+fp8_c64	other_copies	copy-done	f32[32,1,1,1536] <- f32[32,1,1,1536],f32[32,1,1,1536],u32[]		30.0	0.09	0.0	0.003	0.0	68197.6
+fp8_c64	other_copies	copy-done	bf16[512,512] <- bf16[512,512],bf16[512,512],u32[]		30.0	0.09	0.0	0.003	0.0	183026.0
+fp8_c64	other_copies	copy-done	bf16[128,2816] <- bf16[128,2816],bf16[128,2816],u32[]		30.0	0.09	0.0	0.003	0.0	253812.1
+fp8_c64	other_copies	copy-done	f8e4m3fn[528,2816] <- f8e4m3fn[528,2816],f8e4m3fn[528,2816],u32[]		30.0	0.09	0.0	0.003	0.0	521797.7
+fp8_c64	other_copies	copy-done	f32[1056] <- f32[1056],f32[1056],u32[]		30.0	0.08	0.0	0.003	0.0	1503.9
+fp8_c64	other_copies	copy-done	f32[32,1,1,2816] <- f32[32,1,1,2816],f32[32,1,1,2816],u32[]		30.0	0.08	0.0	0.003	0.0	129867.1
+fp8_c64	other_elementwise	slice-done	s8[1572864] <- s8[5767168]		24.0	0.07	0.0	0.003	0.0	549601.8
+fp8_c64	other_copies	copy-done	f32[2048] <- f32[2048],f32[2048],u32[]		25.0	0.07	0.0	0.003	0.0	2882.8
+fp8_c64	other_elementwise	slice-done	s8[4194304] <- s8[5767168]		24.0	0.07	0.0	0.003	0.0	1471528.9
+fp8_c64	other_elementwise	slice-start	((s8[8650752]), s8[4194304], s32[]) <- s8[8650752]		10.0	0.06	0.0	0.006	0.0	1481682.1
+fp8_c64	other_elementwise	slice-start	((s8[5767168]), s8[1572864], s32[]) <- s8[5767168]		24.0	0.06	0.0	0.002	0.0	1365021.2
+fp8_c64	other_copies	copy-start	(f32[64,256], f32[64,256], u32[]) <- f32[64,256]		10.0	0.06	0.0	0.006	0.0	31223.5
+fp8_c64	other_copies	copy-start	(bf16[512], bf16[512], u32[]) <- bf16[512]		5.0	0.05	0.0	0.009	0.0	336.4
+fp8_c64	other_copies	copy-start	(f32[3072], f32[3072], u32[]) <- f32[3072]		5.0	0.05	0.0	0.009	0.0	4070.9
+fp8_c64	sampling	slice-done	s8[4194304] <- s8[33554432]		16.0	0.05	0.0	0.003	0.0	1487817.3
+fp8_c64	sampling	scatter_fusion	s32[2048] <- s32[2048],s32[2048],s32[2048]	vllm_torchtpu/runner/tpu_runner.py:419	0.0	0.04	0.0	10.019	0.0	3.3
+fp8_c64	other_copies	copy-start	(s32[8192], s32[8192], u32[]) <- s32[8192]		5.0	0.04	0.0	0.008	0.0	11691.7
+fp8_c64	other_copies	copy-start	(bf16[64,512], bf16[64,512], u32[]) <- bf16[64,512]		5.0	0.03	0.0	0.006	0.0	31360.1
+fp8_c64	other_copies	copy-start	(f32[512], f32[512], u32[]) <- f32[512]		5.0	0.03	0.0	0.006	0.0	984.2
+fp8_c64	other_copies	copy-done	s32[256] <- s32[256],s32[256],u32[]		0.07	0.03	0.0	0.45	0.0	2.3
+fp8_c64	other_copies	copy-done	f32[64,256] <- f32[64,256],f32[64,256],u32[]		10.0	0.03	0.0	0.003	0.0	22809.7
+fp8_c64	other_elementwise	slice-done	s8[4194304] <- s8[8650752]		10.0	0.03	0.0	0.003	0.0	1468494.1
+fp8_c64	sampling	bitcast-convert_bitcast_fusion	(f32[64], s32[64,1]) <- f32[64,1],bf16[64],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:239	1.0	0.02	0.0	0.02	0.06	51.2
+fp8_c64	attn_glue	slice_convert_fusion	(f32[64,256], f32[64,256]) <- bf16[64,512]	vllm/model_executor/layers/rotary_embedding/common.py:155	1.0	0.02	0.0	0.016	2.11	12667.2
+fp8_c64	sampling	fusion	f32[64] <- s32[64,1],f32[64,1],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:246	1.0	0.02	0.0	0.015	0.07	58.4
+fp8_c64	sampling	fusion	f32[64] <- s32[64],u32[64],u32[64],s32[64,1]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:198	1.0	0.02	0.0	0.015	0.1	83.8
+fp8_c64	other_copies	copy-start	(s32[64], s32[64], u32[]) <- s32[64]		2.0	0.02	0.0	0.009	0.0	85.5
+fp8_c64	sampling	copy-start	(pred[64], pred[64], u32[]) <- pred[64]		4.0	0.02	0.0	0.005	0.0	37.7
+fp8_c64	sampling	scatter_fusion	s32[512] <- s32[512],s32[512],s32[512]	vllm_torchtpu/runner/tpu_runner.py:419	0.0	0.01	0.0	3.606	0.0	2.3
+fp8_c64	sampling	gather_fusion	s32[512] <- s32[512],s32[1024]	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.01	0.0	3.496	0.0	1.8
+fp8_c64	sampling	broadcast_divide_fusion	f32[64] <- f32[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:232	1.0	0.01	0.0	0.014	0.0	37.7
+fp8_c64	sampling	gather_offload_async_done	s32[2048] <- s32[2048],s32[2048]	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.01	0.0	3.225	0.0	2.5
+fp8_c64	other_elementwise	fusion	pred[64] <- s32[64],s32[],s32[],s32[]	vllm_torchtpu/__init__.py:2151	1.0	0.01	0.0	0.013	0.04	26.5
+fp8_c64	attn_glue	slice_convert_fusion	(f32[64,128], f32[64,128]) <- bf16[64,256]	vllm/model_executor/layers/rotary_embedding/common.py:155	1.0	0.01	0.0	0.011	1.5	8984.1
+fp8_c64	sampling	bitcast-convert_bitcast_fusion	f32[64] <- f32[64,1],bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:239	1.0	0.01	0.0	0.01	0.05	62.1
+fp8_c64	sampling	copy-start	(s32[64,1], s32[64,1], u32[]) <- s32[64,1]		1.0	0.01	0.0	0.009	0.0	84.6
+fp8_c64	sampling	copy-start	(f32[64,1], f32[64,1], u32[]) <- f32[64,1]		1.0	0.01	0.0	0.009	0.0	84.8
+fp8_c64	sampling	pad_clamp_fusion	s32[1024] <- s32[64]	vllm_torchtpu/runner/tpu_runner.py:416	0.99	0.01	0.0	0.009	0.11	476.4
+fp8_c64	lm_head_logits	copy-start	(bf16[64,2816], bf16[64,2816], u32[]) <- bf16[64,2816]		2.0	0.01	0.0	0.006	0.0	189578.2
+fp8_c64	other_copies	copy-start	(f8e4m3fn[2816,2048], f8e4m3fn[2816,2048], u32[]) <- f8e4m3fn[2816,2048]		1.0	0.01	0.0	0.009	0.0	1929695.7
+fp8_c64	attn_glue	pad_clamp_fusion	s32[1024] <- s32[64]	vllm_torchtpu/layers/adapter/rotary_embedding.py:101	1.0	0.01	0.0	0.009	0.12	499.3
+fp8_c64	other_elementwise	pad_clamp_fusion	s32[1024] <- s32[64]	vllm/model_executor/layers/vocab_parallel_embedding.py:87	1.0	0.01	0.0	0.009	0.12	504.0
+fp8_c64	moe_glue	broadcast_in_dim	s32[64,8] <- 	vllm_torchtpu/layers/core/fused_moe_gmm.py:361	1.0	0.01	0.0	0.008	0.0	256.1
+fp8_c64	sampling	softmax	f32[64] <- bf16[64]	vllm_torchtpu/layers/adapter/sample/top_k_top_p.py:232	1.0	0.01	0.0	0.007	0.01	56.4
+fp8_c64	other_copies	copy-start	(s32[512], s32[512], u32[]) <- s32[512]		1.0	0.01	0.0	0.006	0.0	970.0
+fp8_c64	other_copies	copy-start	(s32[1024], s32[1024], u32[]) <- s32[1024]		1.0	0.01	0.0	0.006	0.0	1944.8
+fp8_c64	sampling	copy-start	(f32[64], f32[64], u32[]) <- f32[64]		2.0	0.01	0.0	0.006	0.0	122.6
+fp8_c64	sampling	copy-start	(bf16[64], bf16[64], u32[]) <- bf16[64]		2.0	0.01	0.0	0.004	0.0	96.9
+fp8_c64	sampling	compare_select_fusion	(u32[2], u32[2]) <- u32[2],u32[2]		1.0	0.01	0.0	0.006	0.0	5.5
+fp8_c64	sampling	compare_select_fusion	s32[64] <- s32[64],s32[64],u32[64]	vllm_torchtpu/runner/tpu_runner.py:418	0.99	0.01	0.0	0.006	0.03	177.9
+fp8_c64	sampling	pad_clamp_fusion	s32[1024] <- s32[64]	vllm_torchtpu/runner/tpu_runner.py:417	0.99	0.01	0.0	0.006	0.18	770.9
+fp8_c64	moe_glue	iota_add_fusion	s32[512] <- 	vllm_torchtpu/layers/core/fused_moe_gmm.py:275	1.0	0.01	0.0	0.005	0.1	405.7
+fp8_c64	other_copies	copy-done	f32[512] <- f32[512],f32[512],u32[]		5.0	0.01	0.0	0.003	0.0	723.7
+fp8_c64	other_copies	copy-done	s32[64] <- s32[64],s32[64],u32[]		2.0	0.01	0.0	0.003	0.0	96.2
+fp8_c64	other_copies	copy-done	bf16[64,512] <- bf16[64,512],bf16[64,512],u32[]		5.0	0.01	0.0	0.003	0.0	22862.5
+fp8_c64	other_elementwise	slice-done	s8[262144] <- s8[8650752]		5.0	0.01	0.0	0.003	0.0	91670.7
+fp8_c64	sampling	copy-done	pred[64] <- pred[64],pred[64],u32[]		4.0	0.01	0.0	0.003	0.0	30.9
+fp8_c64	other_copies	copy-done	f32[3072] <- f32[3072],f32[3072],u32[]		5.0	0.01	0.0	0.003	0.0	4318.7
+fp8_c64	sampling	copy-done	f32[64] <- f32[64],f32[64],u32[]		2.0	0.01	0.0	0.003	0.0	97.9
+fp8_c64	other_copies	copy-done	bf16[512] <- bf16[512],bf16[512],u32[]		5.0	0.01	0.0	0.003	0.0	372.2
+fp8_c64	sampling	copy-done	bf16[64] <- bf16[64],bf16[64],u32[]		2.0	0.01	0.0	0.003	0.0	53.5
+fp8_c64	other_copies	copy-done	s32[8192] <- s32[8192],s32[8192],u32[]		5.0	0.01	0.0	0.003	0.0	11791.0
+fp8_c64	sampling	fusion	(u32[1], u32[1], u32[1], u32[1], u32[1], /*index=5*/u32[1], u32[1], u32[1], u32[1], u32[1], /*index=10*/u32[1], u32[1], 	vllm_torchtpu/runner/tpu_runner.py:416	0.02	0.01	0.0	0.577	0.0	0.3
+fp8_c64	sampling	copy-start	(s32[64], s32[64], u32[]) <- s32[64]		2.98	0.01	0.0	0.002	0.0	458.0
+fp8_c64	other_elementwise	slice-start	((s8[8650752]), s8[262144], s32[]) <- s8[8650752]		5.0	0.01	0.0	0.002	0.0	319279.1
+fp8_c64	other_elementwise	custom-call	f8e4m3fn[2816,2048] <- s8[4194304],s8[1572864]		24.0	0.01	0.0	0.001	0.0	0.0
+fp8_c64	sampling	copy	s32[2048] <- s32[2048]		0.0	0.0	0.0	1.131	0.0	14.5
+fp8_c64	other_copies	copy-done	f32[63] <- f32[63],f32[63],u32[]		0.02	0.0	0.0	0.231	0.0	1.2
+fp8_c64	sampling	compare_select_fusion	s32[64] <- s32[64]	vllm_torchtpu/runner/tpu_runner.py:417	0.99	0.0	0.0	0.003	0.06	150.4
+fp8_c64	sampling	broadcast_maximum_fusion	s32[64] <- s32[64]	vllm_torchtpu/runner/tpu_runner.py:415	0.99	0.0	0.0	0.003	0.02	175.7
+fp8_c64	sampling	copy-done	f32[64,1] <- f32[64,1],f32[64,1],u32[]		1.0	0.0	0.0	0.003	0.0	98.9
+fp8_c64	sampling	copy-done	s32[64,1] <- s32[64,1],s32[64,1],u32[]		1.0	0.0	0.0	0.003	0.0	99.9
+fp8_c64	other_copies	copy-done	f8e4m3fn[2816,2048] <- f8e4m3fn[2816,2048],f8e4m3fn[2816,2048],u32[]		1.0	0.0	0.0	0.003	0.0	2062883.7
+fp8_c64	sampling	copy	s32[512] <- s32[512]		0.0	0.0	0.0	0.656	0.0	6.2
+fp8_c64	other_copies	copy-done	f32[51] <- f32[51],f32[51],u32[]		0.01	0.0	0.0	0.286	0.0	0.8
+fp8_c64	sampling	copy-done	s32[2048] <- s32[2048],s32[2048],u32[]		0.01	0.0	0.0	0.183	0.0	45.0
+fp8_c64	sampling	fusion	(u32[1], u32[1], u32[1], u32[1], u32[1], /*index=5*/u32[1], u32[1]) <- u32[64]	vllm_torchtpu/runner/tpu_runner.py:416	0.01	0.0	0.0	0.54	0.0	0.1
+fp8_c64	sampling	copy-done	s32[512] <- s32[512],s32[512],u32[]		0.01	0.0	0.0	0.18	0.0	11.5
+fp8_c64	other_copies	copy-done	f32[57] <- f32[57],f32[57],u32[]		0.01	0.0	0.0	0.266	0.0	0.9
+fp8_c64	sampling	fusion	s32[2048] <- s32[2048]	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.0	0.0	0.459	0.02	35.7
+fp8_c64	other_copies	copy-done	f32[35] <- f32[35],f32[35],u32[]		0.01	0.0	0.0	0.229	0.0	0.7
+fp8_c64	other_copies	copy-done	f32[49] <- f32[49],f32[49],u32[]		0.01	0.0	0.0	0.231	0.0	1.0
+fp8_c64	other_copies	copy-done	f32[50] <- f32[50],f32[50],u32[]		0.01	0.0	0.0	0.23	0.0	1.0
+fp8_c64	other_copies	copy-done	f32[64] <- f32[64],f32[64],u32[]		0.01	0.0	0.0	0.24	0.0	1.2
+fp8_c64	other_copies	copy-done	f32[43] <- f32[43],f32[43],u32[]		0.01	0.0	0.0	0.239	0.0	0.8
+fp8_c64	other_copies	copy-done	f32[256] <- f32[256],f32[256],u32[]		0.15	0.0	0.0	0.016	0.0	64.2
+fp8_c64	other_elementwise	custom-call	f8e4m3fn[2816,3072] <- s8[262144],s8[4194304],s8[4194304]		5.0	0.0	0.0	0.001	0.0	0.0
+fp8_c64	sampling	custom-call	bf16[64,262144] <- s8[4194304],s8[4194304],s8[4194304],s8[4194304]		2.0	0.0	0.0	0.001	0.0	0.0
+fp8_c64	other_copies	copy-done	s32[63] <- s32[63],s32[63],u32[]		0.01	0.0	0.0	0.029	0.0	9.6
+fp8_c64	sampling	gather_offload_async_start.update	((s32[2048], s32[2048]), s32[2048]) <- 		0.0	0.0	0.0	0.041	0.0	995.4
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[63],f32[256],f32[63]		0.01	0.0	0.0	0.016	0.0	62.2
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[63]		0.01	0.0	0.0	0.016	0.0	32.3
+fp8_c64	other_copies	copy-done	s32[51] <- s32[51],s32[51],u32[]		0.0	0.0	0.0	0.024	0.0	9.6
+fp8_c64	other_copies	copy-start	(f32[256], f32[256], u32[]) <- f32[256]		0.15	0.0	0.0	0.006	0.0	514.9
+fp8_c64	other_copies	copy-start	(s32[256], s32[256], u32[]) <- s32[256]		0.07	0.0	0.0	0.007	0.0	415.4
+fp8_c64	other_copies	copy-start	(s32[63], s32[63], u32[]) <- s32[63]		0.01	0.0	0.0	0.009	0.0	86.1
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[50],f32[256],f32[50]		0.0	0.0	0.0	0.017	0.0	46.1
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[51],f32[256],f32[51]		0.0	0.0	0.0	0.016	0.0	50.0
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[57],f32[256],f32[57]		0.0	0.0	0.0	0.016	0.0	55.9
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[43],f32[256],f32[43]		0.0	0.0	0.0	0.016	0.0	42.1
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[35],f32[256],f32[35]		0.0	0.0	0.0	0.016	0.0	34.3
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[49]		0.0	0.0	0.0	0.016	0.0	24.1
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[50]		0.0	0.0	0.0	0.016	0.0	24.9
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[64],f32[256],f32[64]		0.0	0.0	0.0	0.015	0.0	67.6
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[64]		0.0	0.0	0.0	0.015	0.0	34.0
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[51]		0.0	0.0	0.0	0.015	0.0	27.1
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	(f32[256], f32[256]) <- f32[256],f32[49],f32[256],f32[49]		0.0	0.0	0.0	0.015	0.0	52.0
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[57]		0.0	0.0	0.0	0.015	0.0	30.2
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[35]		0.0	0.0	0.0	0.015	0.0	18.6
+fp8_c64	other_elementwise	constant_dynamic-update-slice_fusion	s32[256] <- s32[256],s32[43]		0.0	0.0	0.0	0.015	0.0	22.9
+fp8_c64	other_copies	copy-done	s32[50] <- s32[50],s32[50],u32[]		0.0	0.0	0.0	0.014	0.0	16.3
+fp8_c64	other_copies	copy-done	s32[43] <- s32[43],s32[43],u32[]		0.0	0.0	0.0	0.013	0.0	15.6
+fp8_c64	other_copies	copy-start	(f32[63], f32[63], u32[]) <- f32[63]		0.02	0.0	0.0	0.006	0.0	128.4
+fp8_c64	other_copies	copy-start	(s32[51], s32[51], u32[]) <- s32[51]		0.0	0.0	0.0	0.01	0.0	62.6
+fp8_c64	other_copies	copy-start	(s32[49], s32[49], u32[]) <- s32[49]		0.0	0.0	0.0	0.01	0.0	60.1
+fp8_c64	sampling	pad_clamp_fusion	s32[1024] <- s32[512]	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.0	0.0	0.009	0.12	696.0
+fp8_c64	other_copies	copy-start	(s32[57], s32[57], u32[]) <- s32[57]		0.0	0.0	0.0	0.009	0.0	77.9
+fp8_c64	other_copies	copy-start	(s32[43], s32[43], u32[]) <- s32[43]		0.0	0.0	0.0	0.009	0.0	58.9
+fp8_c64	other_copies	copy-start	(s32[50], s32[50], u32[]) <- s32[50]		0.0	0.0	0.0	0.009	0.0	69.6
+fp8_c64	other_copies	copy-start	(s32[35], s32[35], u32[]) <- s32[35]		0.0	0.0	0.0	0.009	0.0	48.9
+fp8_c64	other_copies	copy-start	(f32[51], f32[51], u32[]) <- f32[51]		0.01	0.0	0.0	0.006	0.0	99.8
+fp8_c64	other_copies	copy-start	(f32[64], f32[64], u32[]) <- f32[64]		0.01	0.0	0.0	0.006	0.0	137.2
+fp8_c64	sampling	copy-start	(s32[512], s32[512], u32[]) <- s32[512]		0.01	0.0	0.0	0.004	0.0	1475.5
+fp8_c64	other_copies	copy-start	(f32[49], f32[49], u32[]) <- f32[49]		0.01	0.0	0.0	0.006	0.0	106.0
+fp8_c64	other_copies	copy-start	(f32[57], f32[57], u32[]) <- f32[57]		0.01	0.0	0.0	0.006	0.0	122.3
+fp8_c64	other_copies	copy-start	(f32[50], f32[50], u32[]) <- f32[50]		0.01	0.0	0.0	0.006	0.0	108.1
+fp8_c64	other_copies	copy-start	(f32[43], f32[43], u32[]) <- f32[43]		0.01	0.0	0.0	0.006	0.0	92.4
+fp8_c64	other_copies	copy-start	(f32[35], f32[35], u32[]) <- f32[35]		0.01	0.0	0.0	0.006	0.0	75.9
+fp8_c64	sampling	compare_select_fusion	s32[512] <- s32[512]	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.0	0.0	0.004	0.43	1139.7
+fp8_c64	other_copies	copy-done	s32[57] <- s32[57],s32[57],u32[]		0.0	0.0	0.0	0.003	0.0	94.9
+fp8_c64	other_copies	copy-done	s32[49] <- s32[49],s32[49],u32[]		0.0	0.0	0.0	0.003	0.0	88.0
+fp8_c64	other_copies	copy-done	s32[35] <- s32[35],s32[35],u32[]		0.0	0.0	0.0	0.003	0.0	65.6
+fp8_c64	sampling	copy-start	(s32[2048], s32[2048], u32[]) <- s32[2048]		0.01	0.0	0.0	0.002	0.0	12100.4
+fp8_c64	sampling	gather_offload_async_start	((), (), (s32[1])) <- 	vllm_torchtpu/runner/tpu_runner.py:417	0.0	0.0	0.0	0.002	0.0	13989.8

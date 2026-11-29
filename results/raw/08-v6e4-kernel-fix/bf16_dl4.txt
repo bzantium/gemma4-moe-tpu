@@ -1,0 +1,4 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:01,  8.37it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:00<00:00, 33.71it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:09<00:01,  1.05s/it]Fetching 12 files:  92%|█████████▏| 11/12 [00:20<00:01,  1.05s/it]Fetching 12 files: 100%|██████████| 12/12 [03:15<00:00, 27.27s/it]Fetching 12 files: 100%|██████████| 12/12 [03:15<00:00, 16.33s/it]
+[32m✓ Downloaded[0m
+  path: /home/user/.cache/huggingface/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52

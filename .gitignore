@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/
+results/legacy/
+results/**/*.log
+main.ipynb
+.driver_zone
+.create_err
+results/prof/
+.venv-xprof/

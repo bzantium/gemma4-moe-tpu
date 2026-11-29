@@ -1,0 +1,84 @@
+run	preset	concurrency	output_tok_s	median_ttft	p99_ttft	median_tpot	p99_tpot	mean_acceptance_length	draft_acceptance_pct
+ab-main-bf16	r256	1	152	20	21	6	7		
+ab-main-bf16	r256	32	2320	139	245	13	13		
+ab-main-bf16	r256	64	2893	172	506	21	21		
+ab-main-bf16	r256	8	970	78	101	8	8		
+ab-main-i8-mtp3	r256	1	321	21	22	3	6	2.78	59.36
+ab-main-i8-mtp3	r256	32	2672	91	285	8	24	2.78	59.36
+ab-main-i8-mtp3	r256	64	3053	170	1069	16	44	2.78	59.36
+ab-main-i8-mtp3	r256	8	1804	41	86	3	9	2.78	59.36
+ab-main-i8	lctx	1	181	230	233	5	5		
+ab-main-i8	lctx	32	968	443	6018	31	31		
+ab-main-i8	lctx	8	709	493	1405	9	10		
+ab-main-i8	r256	1	220	18	20	4	4		
+ab-main-i8	r256	32	2708	116	235	11	11		
+ab-main-i8	r256	64	3159	168	556	19	20		
+ab-main-i8	r256	8	1293	71	87	6	6		
+ab-pr-bf16	r256	1	155	20	21	6	6		
+ab-pr-bf16	r256	32	3105	117	239	9	10		
+ab-pr-bf16	r256	64	4140	159	496	14	15		
+ab-pr-bf16	r256	8	1094	76	85	7	7		
+ab-pr-i8-mtp3	r256	1	300	21	23	3	8	2.55	51.51
+ab-pr-i8-mtp3	r256	32	2768	94	356	8	23	2.55	51.51
+ab-pr-i8-mtp3	r256	64	3385	159	624	14	36	2.55	51.51
+ab-pr-i8-mtp3	r256	8	1736	47	86	3	9	2.55	51.51
+ab-pr-i8	lctx	1	179	230	233	5	5		
+ab-pr-i8	lctx	32	925	449	6117	32	33		
+ab-pr-i8	lctx	8	681	495	1414	10	11		
+ab-pr-i8	r256	1	227	17	20	4	4		
+ab-pr-i8	r256	32	3909	115	228	7	8		
+ab-pr-i8	r256	64	4901	153	489	12	13		
+ab-pr-i8	r256	8	1575	68	79	5	5		
+ab-prf-i8	lctx	1	187	230	232	4	5		
+ab-prf-i8	lctx	32	1069	471	5849	28	28		
+ab-prf-i8	lctx	8	760	527	1394	8	10		
+ab-prf-i8	r256	1	226	18	19	4	4		
+ab-prf-i8	r256	32	3874	115	230	7	8		
+ab-prf-i8	r256	64	4933	153	461	12	13		
+ab-prf-i8	r256	8	1584	68	80	5	5		
+ab-prw-i8	lctx	1	183	229	234	5	5		
+ab-prw-i8	lctx	32	973	442	5996	31	31		
+ab-prw-i8	lctx	8	715	491	1400	9	10		
+ab-prw-i8	r256	1	227	17	20	4	4		
+ab-prw-i8	r256	32	3938	112	229	7	8		
+ab-prw-i8	r256	64	4975	153	467	12	12		
+ab-prw-i8	r256	8	1581	68	79	5	5		
+ab-prx-i8	lctx	1	178	230	234	5	5		
+ab-prx-i8	lctx	32	927	448	6109	32	33		
+ab-prx-i8	lctx	8	681	461	1410	10	11		
+ab-prx-i8	r256	1	226	17	20	4	4		
+ab-prx-i8	r256	32	3908	112	228	7	8		
+ab-prx-i8	r256	64	4910	164	471	12	12		
+ab-prx-i8	r256	8	1580	68	79	5	5		
+ab-main-i8-d4	dec4k	1	220	18	20	5	5		
+ab-main-i8-d4	dec4k	32	3107	151	236	10	10		
+ab-main-i8-d4	dec4k	64	3710	170	497	17	17		
+ab-main-i8-d4	dec4k	8	1447	79	87	6	6		
+ab-main-i8-d4	r256	1	217	18	19	4	5		
+ab-main-i8-d4	r256	32	2704	116	234	11	12		
+ab-main-i8-d4	r256	64	3165	168	528	19	20		
+ab-main-i8-d4	r256	8	1308	62	90	6	6		
+ab-pr-i8-d4	dec4k	1	224	18	20	4	4		
+ab-pr-i8-d4	dec4k	32	3843	147	230	8	8		
+ab-pr-i8-d4	dec4k	64	4753	202	479	13	13		
+ab-pr-i8-d4	dec4k	8	1567	77	90	5	5		
+ab-pr-i8-d4	r256	1	224	18	20	4	4		
+ab-pr-i8-d4	r256	32	3938	112	229	7	8		
+ab-pr-i8-d4	r256	64	4925	154	500	12	12		
+ab-pr-i8-d4	r256	8	1589	68	81	5	5		
+ab-prf-i8-d4	dec4k	1	226	18	21	4	4		
+ab-prf-i8-d4	dec4k	32	4259	152	230	7	8		
+ab-prf-i8-d4	dec4k	64	5380	200	473	12	12		
+ab-prf-i8-d4	dec4k	8	1673	70	80	5	5		
+ab-prf-i8-d4	r256	1	224	17	20	4	4		
+ab-prf-i8-d4	r256	32	3888	122	237	7	8		
+ab-prf-i8-d4	r256	64	4907	152	462	12	13		
+ab-prf-i8-d4	r256	8	1579	68	81	5	5		
+ab-prw-i8-d4	dec4k	1	226	18	21	4	4		
+ab-prw-i8-d4	dec4k	32	4073	151	231	8	8		
+ab-prw-i8-d4	dec4k	64	5111	189	485	12	12		
+ab-prw-i8-d4	dec4k	8	1615	73	92	5	5		
+ab-prw-i8-d4	r256	1	224	18	20	4	4		
+ab-prw-i8-d4	r256	32	3890	112	241	7	8		
+ab-prw-i8-d4	r256	64	4894	183	503	11	13		
+ab-prw-i8-d4	r256	8	1585	68	79	5	5		

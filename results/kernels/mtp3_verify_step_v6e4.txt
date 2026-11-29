@@ -1,0 +1,20 @@
+# XProf, rank 0, MTP k=3 with the decode fix + skip padded tokens, no TPU_SAMPLER_TOPK_CANDIDATES
+# (run w4k-i8-fix-mtp3-prof, flex tpu-v6e-4i, 2026-11-29). Median device ms per verify step, by program.
+program                                              c=1     c=64
+target forward (4 tokens per sequence)               2.58    10.62
+rejection sampler (export ... compile_mlir)          0.60    12.77   <- 9.58 ms of it in top_k_top_p.py
+  of which full-vocab top-k/top-p bisection          0.51     9.58
+bonus-token sampler (sample_from_logits_argmax)      0.40     2.47
+drafter, 3 propose steps                             0.55     1.33
+lm_head + logits all-gather (forward_mul)            0.29     1.16
+spec_gather_bonus_and_target_logits                  0.10     1.06
+separate all-reduce programs                         0.54     2.09
+total (approx.)                                      5.1     31.5
+
+# Same with the static verify pass (TPU_SPEC_STATIC_VERIFY_Q_LEN=4, run w4k-i8-fix-mtp3-sv-prof), c=64:
+# target forward 9.98 ms (-0.64 ms, -6%); every other program unchanged. About 2% of the verify step.
+
+# Caveat: both profiled servers ran without the drafter LM head fix (#3864; the new VMs' bootstrap missed
+# patches/patch_mtp_head.sh) and accepted 0% of drafts, so every verify step accepted only the bonus token.
+# The per-step work (target forward over 4 tokens per sequence, rejection sampler, drafter) does not depend on
+# acceptance, so the breakdown holds; tokens per step do not.

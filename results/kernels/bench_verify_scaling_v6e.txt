@@ -1,0 +1,39 @@
+# bench_rpa_verify.py, sliding layer, k=3, kv ~387, on flex tpu-v6e-4i (2026-11-29). Time grows linearly with
+# the number of sequences (~15 us per sequence per call) for every variant. Absolute numbers are ~3x the
+# in-server attention time from XProf, so compare variants, not totals.
+env=[]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=16 mean_kv=385 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed            342.3     1.00x  0.0176
+static           338.7     0.99x  0.0176
+decode1          371.6     1.09x  
+env=[]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=64 mean_kv=387 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed            977.3     1.00x  0.0176
+static           954.3     0.98x  0.0176
+decode1         1131.3     1.16x  
+env=[]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=128 mean_kv=388 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed           1890.2     1.00x  0.0176
+static          1783.8     0.94x  0.0176
+decode1         2117.3     1.12x  
+env=[TPU_RPA_DECODE_BLOCKS=8192,512]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=16 mean_kv=385 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed            336.7     1.00x  0.0176
+static           335.2     1.00x  0.0176
+decode1          332.0     0.99x  
+env=[TPU_RPA_DECODE_BLOCKS=8192,512]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=64 mean_kv=387 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed            953.6     1.00x  0.0176
+static           931.3     0.98x  0.0176
+decode1          922.9     0.97x  
+env=[TPU_RPA_DECODE_BLOCKS=8192,512]
+layer=sliding hq=4 hkv=2 hd=256 k=3 seqs=128 mean_kv=388 page=256 max_len=8192
+variant             us  vs mixed  max_abs_err
+mixed           1879.5     1.00x  0.0176
+static          1771.6     0.94x  0.0176
+decode1         1751.0     0.93x  

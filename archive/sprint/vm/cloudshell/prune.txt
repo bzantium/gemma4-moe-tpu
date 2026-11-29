@@ -1,0 +1,4 @@
+# The hub cache keeps blobs outside models--*/ here, so `rm -rf models--X` leaves X's weights on disk. Drop blobs no snapshot
+# links to, then make sure $M is complete (a partial snapshot otherwise loads as a 1-shard model).
+python3 -c "import os,glob;h=os.path.expanduser('~/.cache/huggingface/hub');k={os.path.realpath(l) for l in glob.glob(h+'/models--*/snapshots/**',recursive=True) if os.path.islink(l)};[os.remove(b) for b in glob.glob(h+'/blobs/*')+glob.glob(h+'/models--*/blobs/*') if os.path.realpath(b) not in k]"
+HF_XET_HIGH_PERFORMANCE=1 ~/venv/bin/hf download $M >/dev/null 2>&1 || { echo "$N DL_FAIL" >> ~/res/status; exit 1; }

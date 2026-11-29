@@ -1,0 +1,49 @@
+run	preset	concurrency	output_tok_s	median_ttft	p99_ttft	median_tpot	p99_tpot	mean_acceptance_length	draft_acceptance_pct
+w4k-i8-best-h	r256	1	279	17	20	3	4		
+w4k-i8-best-h	r256	32	4242	157	260	6	7		
+w4k-i8-best-h	r256	64	5604	157	485	10	11		
+w4k-i8-best-h	r256	8	1842	71	82	4	4		
+w4k-i8-best-h	sg	1	282	16	37	3	4		
+w4k-i8-best-h	sg	32	3310	32	275	7	31		
+w4k-i8-best-h	sg	64	4747	49	521	11	42		
+w4k-i8-best-h	sg	8	1535	28	75	4	5		
+w4k-i8-best-ho	o1k	1	279	18	19	4	4		
+w4k-i8-best-ho	o1k	32	5069	117	261	6	6		
+w4k-i8-best-ho	o1k	64	6852	177	483	9	9		
+w4k-i8-best-ho	o1k	8	2004	71	82	4	4		
+w4k-i8-best-mtp3	r256	1	118	18	20	8	9	1.00	0.00
+w4k-i8-best-mtp3	r256	32	2146	167	271	14	15	1.00	0.00
+w4k-i8-best-mtp3	r256	64	2510	198	797	24	26	1.00	0.00
+w4k-i8-best-mtp3	r256	8	933	74	88	8	8	1.00	0.00
+w4k-i8-best-mtp3n	o1k	1	385	21	23	2	6	3.31	76.93
+w4k-i8-best-mtp3n	o1k	32	5579	69	295	4	14	3.31	76.93
+w4k-i8-best-mtp3n	o1k	64	7247	120	582	7	20	3.31	76.93
+w4k-i8-best-mtp3n	o1k	8	2871	40	95	2	7	3.31	76.93
+w4k-i8-best-mtp3n	r256	1	316	21	23	3	5	2.66	55.24
+w4k-i8-best-mtp3n	r256	32	3835	94	264	6	18	2.66	55.24
+w4k-i8-best-mtp3n	r256	64	4312	129	579	11	32	2.66	55.24
+w4k-i8-best-mtp3n	r256	8	1807	40	86	3	9	2.66	55.24
+w4k-i8-best-mtp3n	sg	1	402	21	42	2	9	3.57	85.56
+w4k-i8-best-mtp3n	sg	32	4442	68	500	6	21	3.57	85.56
+w4k-i8-best-mtp3n	sg	64	5448	123	819	11	40	3.57	85.56
+w4k-i8-best-mtp3n	sg	8	2379	39	86	3	11	3.57	85.56
+w4k-i8-fix-mtp3-sv	r256	1	115	18	20	9	9	1.00	0.00
+w4k-i8-fix-mtp3-sv	r256	32	1674	167	275	18	19	1.00	0.00
+w4k-i8-fix-mtp3-sv	r256	64	1727	225	832	34	36	1.00	0.00
+w4k-i8-fix-mtp3-sv	r256	8	902	74	88	8	9	1.00	0.00
+w4k-i8-fix-mtp3-sv	sg	1	117	17	39	8	9	1.00	0.00
+w4k-i8-fix-mtp3-sv	sg	32	1263	71	350	20	47	1.00	0.00
+w4k-i8-fix-mtp3-sv	sg	64	1488	126	771	37	106	1.00	0.00
+w4k-i8-fix-mtp3-sv	sg	8	746	40	86	9	10	1.00	0.00
+w4k-i8-fixb	o1k	1	292	18	21	3	4		
+w4k-i8-fixb	o1k	32	4467	119	241	7	7		
+w4k-i8-fixb	o1k	64	5794	161	503	11	11		
+w4k-i8-fixb	o1k	8	1907	71	83	4	4		
+w4k-i8-fixb	r256	1	281	18	20	3	4		
+w4k-i8-fixb	r256	32	3728	118	266	7	8		
+w4k-i8-fixb	r256	64	4793	163	545	12	13		
+w4k-i8-fixb	r256	8	1764	71	82	4	4		
+w4k-i8-fixb	sg	1	282	16	37	3	4		
+w4k-i8-fixb	sg	32	2973	35	252	8	31		
+w4k-i8-fixb	sg	64	4208	54	529	13	53		
+w4k-i8-fixb	sg	8	1469	26	75	4	6		

@@ -1,0 +1,43 @@
+BOOTH_OK
+rpa-pr-test 14 passed in 20.47s
+w4k-i8-fixb startup_s 345
+w4k-i8-fixb.r256 warm_line 2242
+w4k-i8-fixb.r256 end_line 2873
+w4k-i8-fixb.sg warm_line 3545
+w4k-i8-fixb.sg end_line 4210
+w4k-i8-fixb.o1k warm_line 5136
+w4k-i8-fixb.o1k end_line 6058
+w4k-i8-fixb done
+w4k-i8-fix-mtp3-sv startup_s 901
+w4k-i8-fix-mtp3-sv.r256 warm_line 5348
+w4k-i8-fix-mtp3-sv.r256 end_line 6059
+w4k-i8-fix-mtp3-sv.sg warm_line 6868
+w4k-i8-fix-mtp3-sv.sg end_line 7667
+w4k-i8-fix-mtp3-sv done
+QH1DONE
+w4k-i8-best-h startup_s 300
+w4k-i8-best-h.r256 warm_line 2237
+w4k-i8-best-h.r256 end_line 2866
+w4k-i8-best-h.sg warm_line 3536
+w4k-i8-best-h.sg end_line 4205
+w4k-i8-best-h done
+QH2DONE
+w4k-i8-best-mtp3 startup_s 931
+w4k-i8-best-mtp3 gsm gsm8k RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic: 0.9644 on 1319 in 136.2 s
+w4k-i8-best-mtp3.r256 warm_line 6942
+w4k-i8-best-mtp3.r256 end_line 7640
+w4k-i8-best-mtp3n startup_s 901
+w4k-i8-best-mtp3n startup_s 1096
+w4k-i8-best-mtp3n.r256 warm_line 5143
+w4k-i8-best-mtp3n.r256 end_line 5793
+w4k-i8-best-mtp3n.sg warm_line 6446
+w4k-i8-best-mtp3n.sg end_line 7097
+w4k-i8-best-mtp3n.o1k warm_line 7968
+w4k-i8-best-mtp3n.o1k end_line 8838
+w4k-i8-best-mtp3n done
+QH3DONE
+w4k-i8-best-ho startup_s 240
+w4k-i8-best-ho.o1k warm_line 2533
+w4k-i8-best-ho.o1k end_line 3455
+w4k-i8-best-ho done
+QH4DONE

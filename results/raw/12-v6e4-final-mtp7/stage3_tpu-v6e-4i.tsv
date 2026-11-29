@@ -1,0 +1,27 @@
+run	preset	concurrency	output_tok_s	median_ttft	p99_ttft	median_tpot	p99_tpot	mean_acceptance_length	draft_acceptance_pct
+w4k-i8-best-mtp1n	r256	1	244	19	21	4	7	1.74	73.50
+w4k-i8-best-mtp1n	r256	32	3618	73	283	7	13	1.74	73.50
+w4k-i8-best-mtp1n	r256	64	4369	118	582	12	22	1.74	73.50
+w4k-i8-best-mtp1n	r256	8	1614	42	85	4	8	1.74	73.50
+w4k-i8-best-mtp1n	sg	1	267	18	39	4	7	1.92	91.65
+w4k-i8-best-mtp1n	sg	32	3684	48	272	6	20	1.92	91.65
+w4k-i8-best-mtp1n	sg	64	5029	75	676	11	35	1.92	91.65
+w4k-i8-best-mtp1n	sg	8	1636	35	85	4	7	1.92	91.65
+w4k-i8-best-mtp7	o1k	1	103	18	29	10	10		
+w4k-i8-best-mtp7	o1k	8	816	77	221	10	10		
+w4k-i8-best-mtp7n	o1k	1	487	24	25	1	10	4.72	53.09
+w4k-i8-best-mtp7n	o1k	32	5876	98	285	3	13	4.72	53.09
+w4k-i8-best-mtp7n	o1k	64	5555	167	1014	7	32	4.72	53.09
+w4k-i8-best-mtp7n	o1k	8	2836	42	384	1	8	4.72	53.09
+w4k-i8-best-mtp7n	sg	1	500	22	43	2	8	5.97	70.97
+w4k-i8-best-mtp7n	sg	32	4768	109	304	6	30	5.97	70.97
+w4k-i8-best-mtp7n	sg	64	5640	186	677	11	59	5.97	70.97
+w4k-i8-best-mtp7n	sg	8	2325	43	92	2	9	5.97	70.97
+w4k-i8-fix-mtp3-svn	r256	1	298	21	22	3	8	2.54	51.36
+w4k-i8-fix-mtp3-svn	r256	32	2951	95	274	7	20	2.54	51.36
+w4k-i8-fix-mtp3-svn	r256	64	3321	147	781	14	41	2.54	51.36
+w4k-i8-fix-mtp3-svn	r256	8	1855	39	115	3	10	2.54	51.36
+w4k-i8-fix-mtp3-svn	sg	1	401	19	40	2	8	3.57	85.60
+w4k-i8-fix-mtp3-svn	sg	32	3737	81	568	7	30	3.57	85.60
+w4k-i8-fix-mtp3-svn	sg	64	4570	142	654	13	60	3.57	85.60
+w4k-i8-fix-mtp3-svn	sg	8	2258	38	86	3	8	3.57	85.60

@@ -1,0 +1,79 @@
+w4x-bf16-tp4 startup_s 465
+w4x-bf16-tp4.r256 warm_line 2036
+w4x-bf16-tp4.r256 end_line 2582
+w4x-bf16-tp4 done
+w4x-bf16-tp4-ep-mtp2 startup_s 1036
+w4x-bf16-tp4-ep-mtp2.r256 warm_line 4935
+w4x-bf16-tp4-ep-mtp2.r256 end_line 5488
+w4x-bf16-tp4-ep-mtp4 done (moved to VM5)
+w4x-bf16-tp4-ep-mtp3 done (moved to VM5)
+w4x-bf16-tp4-ep-mtp2.sg warm_line 6041
+w4x-bf16-tp4-ep-mtp2.sg end_line 6595
+w4x-bf16-tp4-ep-mtp2 done
+Q17DONE
+w4x-bf16-dp2-tp2-ep startup_s 466
+w4x-bf16-dp2-tp2-ep.r256 warm_line 5525
+w4x-bf16-dp2-tp2-ep.r256 end_line 6097
+w4x-bf16-dp2-tp2-ep done
+w4x-bf16-dp4-ep startup_s 450
+w4x-bf16-dp4-ep.r256 warm_line 2605
+w4x-bf16-dp4-ep.r256 end_line 3184
+w4x-bf16-dp4-ep done
+w4x-bf16-tp4-ep startup_s 391
+w4x-bf16-tp4-ep.in4k warm_line 1773
+w4x-bf16-tp4-ep.in4k end_line 2058
+w4x-bf16-tp4-ep-q done (moved to VM1)
+w4x-bf16-tp4-ep startup_s 465
+w4x-bf16-tp4-ep.in4k warm_line 1787
+w4x-bf16-tp4-ep.in4k end_line 2084
+w4x-bf16-tp4-ep.sgt0 warm_line 2645
+int8pr-r pytest no tests ran in 0.00s
+w4x-bf16-tp4-ep done (dup, skipped)
+w4x-bf16-tp4-ep-mtp1 FAIL_START
+Q2RROWS
+w4k-i8-base-f startup_s 480
+w4k-i8-base-f.r256 warm_line 2018
+w4k-i8-base-f.r256 end_line 2573
+w4k-i8-base-f done
+w4k-i8-topk128 startup_s 480
+w4k-i8-topk128.r256 warm_line 2017
+w4k-i8-topk128.r256 end_line 2569
+w4k-i8-topk128 done
+w4k-i8-rpa1024x512 startup_s 435
+w4k-i8-rpa1024x512.r256 warm_line 2014
+w4k-i8-rpa1024x512.r256 end_line 2565
+w4k-i8-rpa1024x512 done
+w4k-i8-rpa2048x256 startup_s 436
+w4k-i8-rpa2048x256.r256 warm_line 2015
+w4k-i8-rpa2048x256.r256 end_line 2566
+w4k-i8-rpa2048x256 done
+QFKDONE
+w4x-bf16-tp4-ep-mtp1 done (skipped: credit)
+QFK2DONE (skipped: credit)
+w4k-i8-fix startup_s 466
+w4k-i8-fix.o1k warm_line 2064
+w4k-i8-fix.o1k end_line 2667
+w4k-i8-fix done
+w4k-i8-fix-mtp3 startup_s 1096
+w4k-i8-fix-mtp3.r256 warm_line 5007
+w4k-i8-fix-mtp3.r256 end_line 5647
+w4k-i8-fix-mtp3.sg warm_line 6306
+w4k-i8-fix-mtp3.sg end_line 6962
+w4k-i8-fix-mtp3.o1k warm_line 7865
+w4k-i8-fix-mtp3.o1k end_line 8755
+w4k-i8-fix-mtp3 done
+w4k-i8-fix-mtp7-o startup_s 1322
+w4k-i8-fix-mtp7-o.o1k warm_line 5380
+w4k-i8-fix-mtp7-o.o1k end_line 6234
+w4k-i8-fix-mtp7-o done
+w4k-i8-fix-mtp1 startup_s 886
+w4k-i8-fix-mtp1.o1k warm_line 5162
+w4k-i8-fix-mtp1.o1k end_line 6144
+w4k-i8-fix-mtp1 done
+w4k-i8-fix-mtp4 startup_s 901
+w4k-i8-fix-mtp4.o1k warm_line 5424
+w4k-i8-fix-mtp4.o1k end_line 6314
+w4k-i8-fix-mtp4 done
+QFK3DONE
+QFK4DONE (moved to flex g)
+QFX1129DONE

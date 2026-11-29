@@ -1,0 +1,15 @@
+w8-tp8-ep startup_s 691
+w8-tp8-ep done
+w8-tp8-ep-mtp4 startup_s 1502
+w8-tp8-ep-mtp4 done
+w8-dp2-tp4-ep startup_s 721
+w8-dp2-tp4-ep done
+w8-dp2-tp4-ep-mtp4 startup_s 1561
+w8-dp2-tp4-ep-mtp4 done
+w8-tp8 startup_s 600
+w8-tp8 done
+QUEUE8_DONE
+w4-tp4-ep FAIL_START
+w8-tp8-ep-mtp2 startup_s 1112
+w8-tp8-ep-mtp2 done
+w8-tp8-ep-mtp1 startup_s 1021
