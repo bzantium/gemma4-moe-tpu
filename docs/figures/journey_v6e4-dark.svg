@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T15:02:20.343422</dc:date>
+    <dc:date>2026-11-29T15:06:16.896256</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -75,7 +75,7 @@ Q 195.84 100.584 195.84 100.584
 L 195.84 84.744 
 Q 195.84 84.744 195.84 84.744 
 z
-" clip-path="url(#p9880c1189e)" style="fill: #7d8193"/>
+" clip-path="url(#p6babbf6dba)" style="fill: #7d8193"/>
    </g>
    <g id="text_5">
     <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #ececf1" x="323.891392" y="96.0365" transform="rotate(-0 323.891392 96.0365)">2,336</text>
@@ -91,7 +91,7 @@ Q 195.84 151.128 195.84 151.128
 L 195.84 135.288 
 Q 195.84 135.288 195.84 135.288 
 z
-" clip-path="url(#p9880c1189e)" style="fill: #7c7ff5"/>
+" clip-path="url(#p6babbf6dba)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_6">
     <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #ececf1" x="365.827152" y="146.5805" transform="rotate(-0 365.827152 146.5805)">3,152  1.3x</text>
@@ -107,7 +107,7 @@ Q 195.84 201.672 195.84 201.672
 L 195.84 185.832 
 Q 195.84 185.832 195.84 185.832 
 z
-" clip-path="url(#p9880c1189e)" style="fill: #7c7ff5"/>
+" clip-path="url(#p6babbf6dba)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_7">
     <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #ececf1" x="457.561627" y="197.1245" transform="rotate(-0 457.561627 197.1245)">4,937  2.1x</text>
@@ -123,7 +123,7 @@ Q 195.84 252.216 195.84 252.216
 L 195.84 236.376 
 Q 195.84 236.376 195.84 236.376 
 z
-" clip-path="url(#p9880c1189e)" style="fill: #7c7ff5"/>
+" clip-path="url(#p6babbf6dba)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_8">
     <text style="font-size: 9.5px; font-family: 'Geist Mono'; text-anchor: start; fill: #ececf1" x="491.84" y="247.6685" transform="rotate(-0 491.84 247.6685)">5,604  2.4x</text>
@@ -137,7 +137,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p9880c1189e">
+  <clipPath id="p6babbf6dba">
    <rect x="195.84" y="67.392" width="322.56" height="202.176"/>
   </clipPath>
  </defs>

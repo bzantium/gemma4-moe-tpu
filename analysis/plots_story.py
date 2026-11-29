@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 from plots import (
+    AQUA,
     AXIS,
     BLUE,
     GRAY,
@@ -136,7 +137,7 @@ def fig_mtp_after_fix(s3):
     header(
         fig,
         "After the fix, MTP only pays off at low load",
-        "v6e-4, TP=4 + EP, INT8. Change in output tokens/s from MTP k=1, against no MTP on the same kernel",
+        "v6e-4, TP=4 + EP, INT8, random 256-token prompts, 128 output tokens. Change in output tokens/s from\nMTP k=1, against no MTP on the same kernel",
     )
     style_axes(ax, "Change vs no MTP")
     set_conc_xaxis(ax)
@@ -146,17 +147,23 @@ def fig_mtp_after_fix(s3):
         matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:+.0f}%" if v else "0")
     )
     w, gap = bar_width_data(ax, 22), bar_width_data(ax, 2)
+    pcts = [
+        [100 * (vv / bb - 1) for bb, vv in zip(series(s3, base), series(s3, mtp))]
+        for _, base, mtp, _ in pairs
+    ]
     for j, (lab, base, mtp, color) in enumerate(pairs):
         off = (j - 0.5) * (w + gap)
-        for i, (bb, vv) in enumerate(zip(series(s3, base), series(s3, mtp))):
-            pct = 100 * (vv / bb - 1)
+        for i, pct in enumerate(pcts[j]):
+            other = pcts[1 - j][i]
+            close = pct > 0 and other > 0 and abs(pct - other) < 6
+            dx = (-3 if j == 0 else 3) if close else 0
             bar(ax, i + off, pct, w, color)
             ax.annotate(
                 f"{pct:+.0f}%",
                 (i + off, pct),
-                xytext=(0, 4 if pct > 0 else -4),
+                xytext=(dx, 4 if pct > 0 else -4),
                 textcoords="offset points",
-                ha="center",
+                ha="center" if not close else ("right" if j == 0 else "left"),
                 va="bottom" if pct > 0 else "top",
                 fontsize=8,
                 color=INK,
@@ -171,6 +178,65 @@ def fig_mtp_after_fix(s3):
         "A verify step sends k + 1 tokens per sequence through the kernel's mixed path, which already used 512-token compute blocks.",
     )
     save(fig, "mtp_after_fix_v6e4")
+
+
+def fig_final(s3):
+    """ShareGPT speedup over the stock setup, no MTP vs MTP k=3 vs k=7 (mean of two passes)."""
+    import csv
+
+    from plots import ROOT
+
+    fin = {}
+    with open(ROOT / "results" / "final_sharegpt.tsv") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            fin.setdefault(r["run"], {}).setdefault(int(r["concurrency"]), []).append(
+                float(r["output_tok_s"])
+            )
+    conc = (1, 8, 32, 64)
+    stock = series(s3, "w4x-tp4-ep.sg")
+    rows = [
+        ("No MTP", "s-best", AQUA),
+        ("MTP k=3", "s-best-mtp3", ORANGE),
+        ("MTP k=7", "s-best-mtp7", BLUE),
+    ]
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    fig.subplots_adjust(left=0.10, right=0.98, top=0.78, bottom=0.17)
+    header(
+        fig,
+        "5.2x the stock setup at one request, 2.6x at 64",
+        "v6e-4, TP=4 + EP, ShareGPT. Output tokens/s against the stock FP8 setup (1x); all three use INT8 and the fixes",
+    )
+    style_axes(ax, "Speedup over stock")
+    set_conc_xaxis(ax)
+    ax.set_ylim(0, 6)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}x"))
+    ax.axhline(1, color=AXIS, lw=1, zorder=2)
+    w, gap = bar_width_data(ax, 26), bar_width_data(ax, 8)
+    for j, (lab, run, color) in enumerate(rows):
+        off = (j - 1) * (w + gap)
+        for i, c in enumerate(conc):
+            v = sum(fin[run][c]) / len(fin[run][c]) / stock[i]
+            bar(ax, i + off, v, w, color)
+            ax.annotate(
+                f"{v:.1f}x",
+                (i + off, v),
+                xytext=(0, 4),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=8,
+                color=INK,
+                fontfamily=NUMF,
+            )
+    handles = [
+        Line2D([], [], marker="s", ls="", color=c, markersize=8, label=lab) for lab, _, c in rows
+    ]
+    ax.legend(handles=handles, loc="upper right", handletextpad=0.3)
+    footer(
+        fig,
+        "Mean of two warm passes on one VM; the stock run is from an earlier VM of the same type. MTP wins at every load, by less as the batch fills.",
+    )
+    save(fig, "final_sharegpt_v6e4")
 
 
 # ---------------------------------------------------------------- explainer diagrams
@@ -395,6 +461,7 @@ def main():
     fig_journey(runs, s3)
     fig_attention_fix(s3)
     fig_mtp_after_fix(s3)
+    fig_final(s3)
     diag_mxu()
     diag_attention_block()
     diag_sliding_window()
