@@ -105,7 +105,7 @@ def fig_attention_fix(s3):
     fig.subplots_adjust(left=0.09, right=0.90, top=0.78, bottom=0.17, wspace=0.28)
     header(
         fig,
-        "Computing decode attention in 512-token chunks",
+        "Computing decode attention in 512-token blocks",
         "v6e-4, TP=4 + EP, output tokens/s, 256-token prompts, 128 output tokens, max-model-len 8,192",
     )
     for ax, (title, stock, fixed) in zip(axes, panels):
@@ -295,6 +295,71 @@ def diag_attention_block(_=None):
     save(fig, "attention_block")
 
 
+def diag_sliding_window(_=None):
+    """A sliding layer at 8,000 tokens of KV: what is copied and computed after each change."""
+    fig, ax = _canvas(4.6)
+    header(
+        fig,
+        "Where a sliding-window layer starts reading",
+        "One sequence with 8,000 tokens of KV, a 1,024-token window, 512-token compute blocks in one fetch block",
+    )
+    s, n, blk, win0 = 92 / 8192, 8000, 512, 8000 - 1024
+    first = win0 // blk
+    rows = [
+        (7.3, "512-token blocks: copies all 8,000 tokens, computes 16 blocks", "copy", 0),
+        (4.5, "+ start the compute loop at the window", "copy", first),
+        (1.7, "+ start the copy at the window", "skip", first),
+    ]
+    for y, label, before, start in rows:
+        ax.text(4, y + 1.7, label, fontsize=9.5, color=INK, va="bottom")
+        for b in range(0, (n + blk - 1) // blk):
+            x, w = 4 + b * blk * s, min(blk, n - b * blk) * s - 0.25
+            if b >= start:
+                _box(ax, x, y, w, 1.5, GRAY, alpha=0.55)
+            elif before == "copy":
+                _box(ax, x, y, w, 1.5, GRAY, hatch="////", ec=GRAY)
+            else:
+                _box(ax, x, y, w, 1.5, GRID)
+        _box(ax, 4 + win0 * s, y, (n - win0) * s, 1.5, BLUE)
+        note = {0: "13 of 16 blocks fully masked", first: "3 blocks computed"}[start]
+        if before == "skip":
+            note = "3 blocks copied and computed"
+        ax.text(96, y + 1.7, note, fontsize=9, color=INK2, va="bottom", ha="right")
+    handles = [
+        Line2D([], [], marker="s", ls="", color=BLUE, markersize=9, label="inside the window"),
+        Line2D(
+            [],
+            [],
+            marker="s",
+            ls="",
+            color=GRAY,
+            alpha=0.55,
+            markersize=9,
+            label="copied and computed",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="s",
+            ls="",
+            markerfacecolor="none",
+            markeredgecolor=GRAY,
+            markersize=9,
+            label="copied only",
+        ),
+        Line2D([], [], marker="s", ls="", color=GRID, markersize=9, label="skipped"),
+    ]
+    ax.legend(
+        handles=handles,
+        loc="lower right",
+        bbox_to_anchor=(1.0, -0.04),
+        ncol=4,
+        fontsize=8.5,
+        handletextpad=0.3,
+    )
+    save(fig, "sliding_window")
+
+
 def diag_buckets(_=None):
     """Tokens per verify step at 64 requests vs the padded bucket, for k = 1, 3, 4, 7."""
     fig, ax = _canvas(4.0)
@@ -332,6 +397,7 @@ def main():
     fig_mtp_after_fix(s3)
     diag_mxu()
     diag_attention_block()
+    diag_sliding_window()
     diag_buckets()
 
 
