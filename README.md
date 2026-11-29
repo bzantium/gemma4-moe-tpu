@@ -7,7 +7,10 @@ it gets, what limited it, and the four upstream fixes that came out of profiling
 
 ## Results at a glance
 
-![From 2,336 to 5,604 tokens/s on the same four chips](docs/figures/journey_v6e4.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme_v6e4-dark.png">
+  <img alt="Up to 5.2x the stock setup on one TPU v6e-4: ShareGPT output tokens/s at 1, 8, 32 and 64 requests" src="docs/figures/readme_v6e4.png">
+</picture>
 
 Output tokens/s on a v6e-4 with TP=4 + EP, ShareGPT conversations, default sampling, at
 1 / 8 / 32 / 64 concurrent requests.
@@ -21,13 +24,7 @@ Output tokens/s on a v6e-4 with TP=4 + EP, ShareGPT conversations, default sampl
 
 The three fixes are the 512-token decode attention blocks, the padded-token skip in the MoE layers
 and the top-k candidate sampler. The INT8 rows are the mean of two warm passes on one VM; GSM8K is
-96.2-96.4% for all three.
-
-The chart and the table measure different workloads. The chart uses random 256-token prompts with
-exactly 128 output tokens, so each change is compared on the same work: 2,336 to 5,604 tokens/s at
-64 requests, without MTP. The table uses ShareGPT conversations, whose varying lengths cost
-throughput, and is where MTP is measured, since the drafter needs real text to guess from: 2,025 to
-5,346. All numbers: [docs/results.md](docs/results.md).
+96.2-96.4% for all three. All numbers: [docs/results.md](docs/results.md).
 
 ## Quickstart
 
@@ -68,29 +65,8 @@ for pass in 1 2; do for c in 1 8 32 64; do
 done; done
 ```
 
-## Upstream
-
-| Change | Pull request |
-|---|---|
-| Load the Gemma 4 MTP drafter's LM head | [#3864](https://github.com/vllm-project/vllm-torchtpu/pull/3864) |
-| Load W8A8 INT8 checkpoints natively | [#3871](https://github.com/vllm-project/vllm-torchtpu/pull/3871), [#3872](https://github.com/vllm-project/vllm-torchtpu/pull/3872) |
-| v6e decode attention in 512-token blocks; sliding-window layers start at the window | [#3878](https://github.com/vllm-project/vllm-torchtpu/pull/3878) |
-
-Until they are released, [patches/](patches/) applies them to an installed vllm-torchtpu 0.33.0.
-Problems without a fix yet are in [docs/known_issues.md](docs/known_issues.md).
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `docs/` | the step-by-step guide, all results, known issues, figures |
-| `patches/` | stand-ins for the upstream pull requests |
-| `scripts/` | create a TPU VM, set it up, download models, serve, run the suite |
-| `benchmarks/` | the load sweep (`sweep.py`, `suite.json`), GSM8K, datasets, kernel-only benchmarks |
-| `analysis/` | raw results to tables and figures, XProf trace parsers, figure export to the blog |
-| `results/` | summary tables and raw data; [results/README.md](results/README.md) explains run names |
-| `archive/sprint/` | the flags of every sprint run and the experiment log, kept for provenance |
-| `tests/` | tests for the benchmark tools (no TPU needed) |
+Each patch stands in for an upstream pull request until it is released; [patches/README.md](patches/README.md)
+maps them. Known problems without a fix are in [docs/known_issues.md](docs/known_issues.md).
 
 ## Development
 
