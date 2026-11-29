@@ -41,7 +41,7 @@ Output tokens/s (random rows: `w4k-i8-best-h`, `w4k-i8-best-ho`, `w4k-i8-best-mt
 | Random 256 / 1,024 | MTP k=7 | **487** | 2,836 | **5,876** | 5,555 |
 
 Also measured and left off: the static verify pass for MTP (`TPU_SPEC_STATIC_VERIFY_Q_LEN`,
-`patches/static_verify_patch.py`): 1-7% in a kernel-only benchmark
+`archive/sprint/static_verify_patch.py`): 1-7% in a kernel-only benchmark
 (`results/kernels/bench_verify_v6e.txt`), 0.64 of 31.5 ms in the profile
 (`results/kernels/mtp3_verify_step_v6e4.txt`), -4% to +11% end to end.
 
@@ -127,7 +127,7 @@ fixes.
   approximation: the sampler keeps the 128 blocks of 128 logits with the highest block max, which always hold
   the top-k tokens, and it is used only when every request has 1 <= top_k <= 64 (Gemma's default top_k is 64);
   other requests search the full vocabulary. The three fixes together are queued with GSM8K.
-- **Static verify pass for MTP (patches/static_verify_patch.py), k=1, with the block fix and skipped
+- **Static verify pass for MTP (archive/sprint/static_verify_patch.py), k=1, with the block fix and skipped
   padding:** GSM8K 96.44%; 240 / 1,448 / 3,299 / 3,866 (acceptance length 1.74). The same setup without the
   static pass is queued next on VM1 for the comparison.
 - **256 in / 1024 out, block fix + skipped padding, no MTP:** 292 / 1,910 / 4,422 / 5,825.

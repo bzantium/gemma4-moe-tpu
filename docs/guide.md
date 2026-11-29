@@ -195,7 +195,7 @@ the result and skips finished runs, so you can rerun it after a Spot preemption.
 
 ```bash
 ~/venv/bin/python benchmarks/sweep.py --suite benchmarks/suite.json --slice v6e-4
-~/venv/bin/python analysis/report.py results/v6e-1 results/v6e-4 results/v6e-8
+~/venv/bin/python analysis/report.py results/v6e-1 results/v6e-4
 ```
 
 `scripts/tpu.sh` automates these steps from your own machine.
