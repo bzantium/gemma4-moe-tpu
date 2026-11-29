@@ -6,8 +6,8 @@ Per-rank Gemma 4 26B-A4B shapes under TP=4 (see bench_rpa_verify.py), FP8 (e5m2)
 max-model-len 8192, so the decode fetch block is 8,192 tokens. Every sequence in a run has the same KV length.
 Chunks: `one` computes the fetch block as one chunk (vllm-torchtpu main on v6); cN computes it in N-token chunks.
 Each run is checked against the reference kernel, then timed (median of --iters calls after warmup).
-Timing is wall-clock from the host around one jitted call, so it includes dispatch overhead: compare chunks,
-not totals, and use XProf for in-server kernel time.
+Timing is wall-clock from the host around one jitted call, so it includes dispatch overhead:
+compare chunks, not totals, and use XProf for in-server kernel time.
 """
 
 from __future__ import annotations

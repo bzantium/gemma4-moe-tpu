@@ -70,7 +70,8 @@ the window can see, (3) they also skip copying the pages before it.
 Kernel only, one sliding layer per rank, 64 sequences, window 1,024, µs per call: 1,120 / 932 / 935 /
 928 at 256 tokens of KV, 1,124 / 1,143 / 1,061 / 959 at 4,096, 1,264 / 1,369 / 1,288 / 993 at 8,000.
 These are timed from the host, so each call includes dispatch overhead and the totals are several
-times the in-server attention time from XProf (291 → 54 µs per call at c=64); compare columns, not totals.
+times the in-server time from XProf (at c=64, 291 µs per call stock and 54 µs with 512-token
+blocks); compare columns, not totals.
 GSM8K: main 96.21%, (1) 96.44%, (1)+(2) 96.13%, (1)+(2)+(3) 96.36%. With (1) only: BF16 c=64 2,893 →
 4,140, GSM8K 96.36 → 96.66%; MTP k=3 c=64 3,053 → 3,385. The PR's `tests/kernels/test_rpa_decode_block_sizes.py`
 30 passed for each step. Masking chunks instead of skipping them (`prx`) measured the same as (1).
