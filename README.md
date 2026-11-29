@@ -1,9 +1,14 @@
 # Gemma 4 MoE on Cloud TPU v6e with vLLM-TorchTPU
 
+[![TorchTPU Sprint 2026](https://img.shields.io/badge/TorchTPU_Sprint-2026-4285F4)](https://bzantium.github.io/posts/gemma4-moe-tpu/)
+
 Serving [Gemma 4 26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B-it), a mixture-of-experts
 model, on one TPU v6e-4 with [vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu): how fast
 it gets, what limited it, and the four upstream fixes that came out of profiling it. The story is in the
 [blog post](https://bzantium.github.io/posts/gemma4-moe-tpu/).
+
+Built for the TorchTPU Sprint 2026 (`#TorchTPUSprint`), a Google program in which AI Google Developer
+Experts and TPU builders take on a project with TorchTPU and share the results publicly.
 
 ## Results at a glance
 
@@ -73,6 +78,34 @@ pip install pytest ruff aiohttp
 pytest
 ruff check . && ruff format --check .
 ```
+
+## Acknowledgments
+
+This project was built for the TorchTPU Sprint 2026. Google Cloud credits were provided for this
+project. Thanks to the [vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu) project for the
+runtime this work builds on. The upstream changes from this work are proposed as
+[#3864](https://github.com/vllm-project/vllm-torchtpu/pull/3864) (MTP drafter LM head),
+[#3871](https://github.com/vllm-project/vllm-torchtpu/pull/3871) (a refactor that #3872 builds on),
+[#3872](https://github.com/vllm-project/vllm-torchtpu/pull/3872) (W8A8 INT8 checkpoints) and
+[#3878](https://github.com/vllm-project/vllm-torchtpu/pull/3878) (decode attention blocks).
+
+## References
+
+- Blog post: [The Bottleneck Wasn't the Experts](https://bzantium.github.io/posts/gemma4-moe-tpu/)
+- [vLLM-TorchTPU](https://github.com/vllm-project/vllm-torchtpu)
+  ([documentation](https://vllm-torchtpu.readthedocs.io/)) and
+  [Introducing vLLM TorchTPU](https://vllm.ai/blog/2026-10-20-vllm-torchtpu)
+- Models:
+  [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it),
+  [google/gemma-4-26B-A4B-it-assistant](https://huggingface.co/google/gemma-4-26B-A4B-it-assistant) (MTP drafter),
+  [RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic](https://huggingface.co/RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic) and
+  [amd/gemma-4-26B-A4B-it-w8a8-llmcompressor](https://huggingface.co/amd/gemma-4-26B-A4B-it-w8a8-llmcompressor).
+  Model weights are not in this repository; each follows the license on its model card.
+- Datasets: ShareGPT conversations from
+  [anon8231489123/ShareGPT_Vicuna_unfiltered](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered)
+  and the GSM8K test set from [openai/grade-school-math](https://github.com/openai/grade-school-math).
+- `analysis/xprof/xplane.proto` is trimmed from the XPlane profiler schema in
+  [openxla/xla](https://github.com/openxla/xla) (Apache-2.0).
 
 ## License
 
