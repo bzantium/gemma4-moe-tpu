@@ -12,6 +12,8 @@ import os
 import subprocess
 import sys
 
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 from plot_style import (
     AQUA,
     AXIS,
@@ -22,8 +24,7 @@ from plot_style import (
     INK2,
     NUMF,
     ORANGE,
-    Line2D,
-    Rectangle,
+    TY,
     bar,
     bar_width_data,
     footer,
@@ -237,6 +238,77 @@ def fig_final(s3):
         "Mean of two warm passes on one VM; the stock run is from an earlier VM of the same type. MTP wins at every load, by less as the batch fills.",
     )
     save(fig, "final_sharegpt_v6e4")
+
+
+def fig_readme(s3):
+    """README banner: stock vs final (MTP k=7) on ShareGPT, one small panel per concurrency."""
+    import csv
+
+    from plot_style import ROOT
+
+    fin = {}
+    with open(ROOT / "results" / "final_sharegpt.tsv") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            if r["run"] == "s-best-mtp7":
+                fin.setdefault(int(r["concurrency"]), []).append(float(r["output_tok_s"]))
+    conc = (1, 8, 32, 64)
+    stock = series(s3, "w4x-tp4-ep.sg")
+    final = [sum(fin[c]) / len(fin[c]) for c in conc]
+    fig, axes = plt.subplots(1, 4, figsize=(9, 2.3))
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.62, bottom=0.04, wspace=0.12)
+    h = fig.get_figheight()
+    fig.text(
+        0.012,
+        0.975,
+        "Up to 5.2x the stock setup on one TPU v6e-4",
+        ha="left",
+        va="top",
+        fontsize=TY["title"][0],
+        weight=TY["title"][1],
+        color=INK,
+    )
+    fig.text(
+        0.012,
+        0.975 - 0.34 / h,
+        "Gemma 4 26B-A4B, ShareGPT, output tokens/s. Gray: stock FP8. Blue: INT8, the fixes and MTP k=7",
+        ha="left",
+        va="top",
+        fontsize=TY["sub"],
+        color=INK2,
+    )
+    for ax, c, a, b in zip(axes, conc, stock, final):
+        for side in ("top", "right", "left", "bottom"):
+            ax.spines[side].set_visible(False)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlim(0, b * 1.02)
+        ax.set_ylim(2.2, -1.1)
+        ax.text(0, -0.75, f"{c} request{'s' if c > 1 else ''}", fontsize=9, color=INK2, va="center")
+        ax.text(
+            b * 1.02,
+            -0.75,
+            f"{b / a:.1f}x",
+            fontsize=11,
+            color=INK,
+            va="center",
+            ha="right",
+            weight="bold",
+            fontfamily=NUMF,
+        )
+        for y, v, col in ((0.2, a, GRAY), (1.35, b, BLUE)):
+            ax.add_patch(Rectangle((0, y - 0.32), v, 0.64, color=col, lw=0, zorder=3))
+            inside = v > b * 0.45
+            ax.text(
+                v - b * 0.03 if inside else v + b * 0.03,
+                y,
+                f"{int(v + 0.5):,}",
+                fontsize=8.5,
+                va="center",
+                ha="right" if inside else "left",
+                fontfamily=NUMF,
+                color="white" if inside else INK,
+            )
+    save(fig, "readme_v6e4")
 
 
 # ---------------------------------------------------------------- explainer diagrams
@@ -462,6 +534,7 @@ def main():
     fig_attention_fix(s3)
     fig_mtp_after_fix(s3)
     fig_final(s3)
+    fig_readme(s3)
     diag_mxu()
     diag_attention_block()
     diag_sliding_window()
