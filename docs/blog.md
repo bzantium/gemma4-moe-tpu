@@ -281,6 +281,8 @@ from an earlier VM of the same type):
 | Same, plus MTP k=3 | 396 | 2,240 | 4,599 | 5,332 |
 | Same, plus MTP k=7 | **559** | **2,836** | **4,780** | **5,346** |
 
+![Speedup over the stock setup on ShareGPT: 5.2x at one request with MTP k=7, 2.6x at 64](figures/final_sharegpt_v6e4.png)
+
 That is 2.6x at 64 requests and 5.2x at one, on the same four chips. GSM8K stayed at 96.2-96.4%
 with and without MTP (96.21% with k=7), against 96.59% for the FP8 checkpoint I started from.
 

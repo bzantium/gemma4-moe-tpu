@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T15:02:20.643125</dc:date>
+    <dc:date>2026-11-29T15:06:17.363133</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -38,7 +38,7 @@ L 162.72576 113.1264
 L 162.72576 84.096 
 L 77.34528 84.096 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #232733"/>
+" clip-path="url(#pc89f812b09)" style="fill: #232733"/>
    </g>
    <g id="patch_3">
     <path d="M 77.34528 113.1264 
@@ -46,7 +46,7 @@ L 162.72576 113.1264
 L 162.72576 84.096 
 L 77.34528 84.096 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #7c7ff5"/>
+" clip-path="url(#pc89f812b09)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_2">
     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="170.315136" y="101.8062" transform="rotate(-0 170.315136 101.8062)">128 tokens in a 128 bucket, full</text>
@@ -60,7 +60,7 @@ L 248.10624 160.8192
 L 248.10624 131.7888 
 L 77.34528 131.7888 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #232733"/>
+" clip-path="url(#pc89f812b09)" style="fill: #232733"/>
    </g>
    <g id="patch_5">
     <path d="M 77.34528 160.8192 
@@ -68,7 +68,7 @@ L 248.10624 160.8192
 L 248.10624 131.7888 
 L 77.34528 131.7888 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #7c7ff5"/>
+" clip-path="url(#pc89f812b09)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_4">
     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="255.695616" y="149.499" transform="rotate(-0 255.695616 149.499)">256 tokens in a 256 bucket, full</text>
@@ -82,7 +82,7 @@ L 418.8672 208.512
 L 418.8672 179.4816 
 L 77.34528 179.4816 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #232733"/>
+" clip-path="url(#pc89f812b09)" style="fill: #232733"/>
    </g>
    <g id="patch_7">
     <path d="M 77.34528 208.512 
@@ -90,7 +90,7 @@ L 290.79648 208.512
 L 290.79648 179.4816 
 L 77.34528 179.4816 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #d97a26"/>
+" clip-path="url(#pc89f812b09)" style="fill: #d97a26"/>
    </g>
    <g id="text_6">
     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: start; fill: #ececf1" x="426.456576" y="197.1918" transform="rotate(-0 426.456576 197.1918)">320 tokens in a 512 bucket, 37.5% padding</text>
@@ -104,7 +104,7 @@ L 418.8672 256.2048
 L 418.8672 227.1744 
 L 77.34528 227.1744 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #232733"/>
+" clip-path="url(#pc89f812b09)" style="fill: #232733"/>
    </g>
    <g id="patch_9">
     <path d="M 77.34528 256.2048 
@@ -112,7 +112,7 @@ L 418.8672 256.2048
 L 418.8672 227.1744 
 L 77.34528 227.1744 
 z
-" clip-path="url(#pc8f1aed8dc)" style="fill: #7c7ff5"/>
+" clip-path="url(#pc89f812b09)" style="fill: #7c7ff5"/>
    </g>
    <g id="text_8">
     <text style="font-size: 9px; font-family: 'Geist'; text-anchor: start; fill: #b4b6c3" x="426.456576" y="244.8846" transform="rotate(-0 426.456576 244.8846)">512 tokens in a 512 bucket, full</text>
@@ -126,7 +126,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc8f1aed8dc">
+  <clipPath id="pc89f812b09">
    <rect x="7.776" y="63.36" width="632.448" height="207.36"/>
   </clipPath>
  </defs>
