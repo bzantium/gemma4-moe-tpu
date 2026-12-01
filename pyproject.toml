@@ -8,6 +8,11 @@ dependencies = ["aiohttp"]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+# analysis/cover.py; the other figure scripts use analysis/plot_style.py
+figures = ["plotkit"]
+
+[tool.uv.sources]
+plotkit = { git = "https://github.com/bzantium/plotkit", rev = "v0.3.0" }
 
 [tool.ruff]
 line-length = 100
