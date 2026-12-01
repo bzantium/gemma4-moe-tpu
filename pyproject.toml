@@ -8,6 +8,13 @@ dependencies = ["aiohttp"]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+# analysis/cover.py; the other figure scripts use analysis/plot_style.py. A direct reference, so
+# pip (>= 25.1, `pip install --group figures`) and uv install the same plotkit.
+figures = [
+    "plotkit @ git+https://github.com/bzantium/plotkit@v0.3.0",
+    "matplotlib>=3.8",
+    "numpy",
+]
 
 [tool.ruff]
 line-length = 100
