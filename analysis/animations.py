@@ -22,7 +22,7 @@ from matplotlib.patches import Rectangle
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "figures"
 BLOCK, SMALL, REAL = 8192, 512, 300
-SWEEP_FRAMES = 150  # 8,192 positions in 5 s at 30 fps
+SWEEP_FRAMES = 150  # 8,192 positions in 5 s at 30 fps (plus 7 frames for the sweep to fade out)
 X0, X1 = 4, 96
 
 
@@ -94,7 +94,7 @@ def attention_block_anim():
 
 if __name__ == "__main__":
     a = pk.animate(
-        attention_block_anim, "attention_block_anim", OUT, frames=SWEEP_FRAMES + 1, fps=30,
+        attention_block_anim, "attention_block_anim", OUT, frames=SWEEP_FRAMES + 8, fps=30,
         hold=2.0,
         alt="A sweep walks a 300-token sequence's KV positions: the stock kernel computes the whole "
             "8,192-token block and masks 96% of it, while 512-token compute blocks stop after the "
