@@ -10,3 +10,4 @@ main.ipynb
 .create_err
 results/prof/
 .venv-xprof/
+uv.lock
