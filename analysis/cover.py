@@ -58,7 +58,7 @@ def grid():
                                    color=col, alpha=a, lw=0, zorder=2))  # fmt: skip
     top = y_lo + rows * cell + 3
     dim(ax, s, x0, x0 + cell - gap, top, "300", color=s.accent)
-    dim(ax, s, x0 + cell + 2, x1 - gap, top, "8,192 tokens computed")
+    dim(ax, s, x0 + cell + 2, x1 - gap, top, "7,892 computed, then masked")
     return fig
 
 
@@ -117,8 +117,5 @@ if __name__ == "__main__":
     for p in paths:
         print("wrote", p)
     paths.pop()
-    try:
-        sheet = pk.contact_sheet(paths, OUT / "cover_sheet.png", title=TITLE)
-    except TypeError:  # plotkit before v0.4.0 has no title=
-        sheet = pk.contact_sheet(paths, OUT / "cover_sheet.png")
+    sheet = pk.contact_sheet(paths, OUT / "cover_sheet.png", title=TITLE)
     print("wrote", sheet)
