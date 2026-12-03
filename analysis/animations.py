@@ -6,7 +6,8 @@ Usage: uv run --group figures python analysis/animations.py
 attention_block_anim: the attention_block diagram in motion. One sweep, at the same (schematic)
 speed in both rows, walks a 300-token sequence's KV positions. With the stock block size the kernel
 computes the whole 8,192-token block and masks 96% of it; with 512-token compute blocks it stops at
-the end of the first block and skips the other 15. The counters are the real token counts. There
+the end of the first block and skips the other 15. Each row's note appears when its sweep stops, with
+the real token counts (a running counter was read as a result from a mid-sweep frame). There
 is deliberately no time bar: 512 / 8,192 would suggest a 16x speedup, while the measured per-call
 time went from 291 to 54 us (the post's table), so the animation shows work, not time.
 """
@@ -84,7 +85,7 @@ def attention_block_anim():
             r["head"].set_xdata([X0 + p * u] * 2)
             stop_f = r["stop"] / BLOCK * SWEEP_FRAMES  # the frame this row reaches its stop
             r["head"].set_alpha(1 - pk.beat(i, stop_f, 6, "out"))  # the sweep fades out there
-            r["note"].set_text(r["final"] if done else f"{round(p):,} computed")
+            r["note"].set_text(r["final"] if done else "")  # no running count: a mid-sweep number read as a result
             for k, b in enumerate(r["blocks"]):  # blocks past the stop are skipped, not computed:
                 if r["stop"] < BLOCK and k * SMALL >= r["stop"]:  # they gray out left to right
                     b.set_facecolor(pk.mix(t.bg, t.grid, pk.beat(i, stop_f + 2 * k, 8, "out")))

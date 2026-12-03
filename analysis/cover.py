@@ -79,7 +79,7 @@ def blocks():
     ax.add_patch(Rectangle((x0, yb), w, h, facecolor="none", edgecolor=s.ink, lw=1.2,
                            hatch="////", zorder=3))  # fmt: skip
     ax.add_patch(Rectangle((x0, yb), REAL * u, h, color=s.accent, lw=0, zorder=4))
-    pk.cover_label(ax, s, x0, yb + h + 4, "one attention block: 300 real tokens, 8,192 computed",
+    pk.cover_label(ax, s, x0, yb + h + 4, "stock decode kernel: 300 real tokens, 8,192 computed",
                    size=12, color=s.ink)  # fmt: skip
     # after: 16 blocks of 512; the first runs (with the real tokens in it), the rest are skipped
     ya = 14
@@ -89,7 +89,7 @@ def blocks():
                                edgecolor=s.ink if k == 0 else s.ink2, lw=1.2 if k == 0 else 0.9,
                                ls="-" if k == 0 else (0, (2, 2)), zorder=3))  # fmt: skip
     ax.add_patch(Rectangle((x0 + 0.35, ya), REAL * u, h, color=s.accent, lw=0, zorder=4))
-    pk.cover_label(ax, s, x0, ya + h + 4, "512-token blocks: 300 real tokens, 512 computed",
+    pk.cover_label(ax, s, x0, ya + h + 4, "512-token compute blocks: 300 real tokens, 512 computed",
                    size=12, color=s.ink)  # fmt: skip
     return fig
 
