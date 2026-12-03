@@ -131,6 +131,32 @@ Detail cut from the blog post ("The Bottleneck Wasn't the Experts") in a readabi
   to 5,604 tokens/s at c=64). The final ShareGPT rows are the mean of two warm passes on one VM
   (`results/final_sharegpt.tsv`); the stock ShareGPT row (2,025 at c=64) is from an earlier VM of
   the same type.
+- **Second readability pass (same day).** Also moved out of the body:
+  - *The kernel-stage INT8 baseline:* with the stock kernel and `--max-model-len 1024`, c=64
+    throughput went from 3,130 to 4,898 tokens/s (`w4k-i8-base`, `w4k-i8-mml1k`). The kernel runs
+    requantize the FP8 checkpoint to INT8 at load, so their baseline is 3,130 rather than the 3,152
+    of the INT8 checkpoint in the weight-format table. The post now states the +58% against the stock
+    kernel, as the attention-fix chart shows it.
+  - *The sliding-window walk-through:* with 7,680-token prompts, decode with 512-token blocks alone
+    was 1-4% slower than the stock kernel. An 8,000-token sequence takes 16 compute blocks instead
+    of one, and in the sliding layers 13 of them lie entirely before the window. The kernel did skip
+    fetch blocks before the window, but the fetch block now spans the whole context, so there was
+    nothing left to skip: it copied all 8,000 tokens from HBM, multiplied all 16 blocks and masked
+    13 away. The two changes: the compute loop starts at the block holding the first position the
+    window can see (at most three 512-token blocks at any length), and the pages before that block
+    are no longer copied. Most of the gain is the copy, not the compute (kernel-only table above).
+  - *MTP k=1 after the fix, in tokens/s:* at c=64, MTP stayed at 3,720 tokens/s (stock kernel
+    3,722) while plain decoding moved to 4,937 (`w4k-i8-rpa-mtp1`, `w4x-int8all-tp4-ep-mtp1`,
+    `w4k-i8-rpa8192x512`).
+  - *Acceptance by workload:* with 3 draft tokens a verify step accepted 3.57 tokens on ShareGPT
+    against 2.52 on random prompts (`w4k-i8-fix-mtp3`, presets `sg` and `r256`).
+  - *After the sampler setting, on ShareGPT:* MTP k=3 5,332 against 4,698 tokens/s without MTP at
+    c=64; k=7 ahead of k=3 up to c=32 (559 against 396 at c=1) and level at c=64
+    (`results/final_sharegpt.tsv`; the post's final table has all four loads).
+  - *k=4 with long outputs:* the post said k=4 (3,855 at 1,024 output tokens, c=32) was "slower
+    even than k=7". That holds only against k=7 with the sampler setting (`w4k-i8-best-mtp7n`,
+    5,876); the like-for-like k=7 run without it (`w4k-i8-fix-mtp7-o`) reached 3,270, below k=4. The
+    claim is no longer in the post; the k=3 against k=4 comparison above is like for like.
 - **Eight chips:** on a v6e-8 with the same INT8 weights and TP=8 + EP, before the kernel fixes,
   c=64 throughput was 3,836 tokens/s against 3,130 on the v6e-4: 1.23x for twice the chips. A model
   with 4B active parameters is small for eight chips; two v6e-4 replicas would scale better
