@@ -79,6 +79,70 @@ GSM8K: main 96.21%, (1) 96.44%, (1)+(2) 96.13%, (1)+(2)+(3) 96.36%. With (1) onl
 The sections below record the path there, mostly with the FP8 checkpoint and before the kernel
 fixes.
 
+## Moved from the post
+
+Detail cut from the blog post ("The Bottleneck Wasn't the Experts") in a readability edit on
+2026-12-03. The numbers are unchanged; each item names its source.
+
+- **Partial INT8 conversions** (Surprise one): converting only the experts to INT8 gained 2-5% over
+  FP8, running only the dense layers as W8A16 gained 1-5%; time per output token stayed at 9 ms in
+  both. Runs `w4x-int8moe-tp4-ep`, `w4x-fp8w8a16-tp4-ep` in `results/stage3.tsv`.
+- **Which INT8 numbers the headline uses.** The TL;DR and the journey chart's later bars come from the
+  FP8 checkpoint requantized to INT8 at load (`w4k-i8-*`); the calibrated INT8 checkpoint
+  (`amd/gemma-4-26B-A4B-it-w8a8-llmcompressor`) measured within 1% of it on ShareGPT and scored
+  96.13% on GSM8K (the Try it yourself run, `results/raw/14-v6e4-final-sharegpt/res/tryit`). The
+  INT8 bar of the journey chart (3,152 at c=64) is the calibrated checkpoint loaded through #3872
+  (`w4x-i8native-tp4-ep`); the kernel-stage baseline the attention fix is measured against (3,130,
+  `w4k-i8-base`) is the requantized FP8 checkpoint, on the kernel-stage VM.
+- **Other decode block splits:** 1,024 / 512 and 2,048 / 256 were within a few percent and lower at
+  c=64 than 8,192 / 512 (`w4k-i8-rpa1024x512`, `w4k-i8-rpa2048x256`; see Key findings).
+- **#3878 sliding-window steps in full** (Surprise two): measured on a newer vLLM-TorchTPU main, A/B
+  on one VM (the #3878 section above, `results/rpa_ab.tsv`, `results/raw/13-v6e4-rpa-ab`,
+  `results/raw/15-v6e4-rpa-long-output`). With 7,680-token prompts, 512-token blocks alone were 1-4%
+  slower than main (c=32: 32.3 against 30.7 ms per output token); with all three changes 3-10% faster
+  (27.6 against 30.7 ms at c=32). With 4,096-token outputs, where the cache grows past the window
+  during decode, the gain at c=64 went from +28% to +45% (5,380 against 3,710 tokens/s). Short prompts
+  did not change (4,933 against 4,901); GSM8K 96.36% against 96.21% on main. The kernel-only table
+  (one sliding layer, 64 sequences, µs per call, timed from the host so the totals include dispatch
+  overhead; compare columns, not totals):
+
+  | KV length | Stock | 512-token blocks | + start compute at the window | + start the copy at the window |
+  |---:|---:|---:|---:|---:|
+  | 256 | 1,120 | 932 | 935 | 928 |
+  | 4,096 | 1,124 | 1,143 | 1,061 | 959 |
+  | 8,000 | 1,264 | 1,369 | 1,288 | 993 |
+
+- **MTP after the attention fix, before the sampler setting** (`results/stage3.tsv`): on ShareGPT,
+  MTP k=3 won up to c=32 (3,907 against 2,973 tokens/s, `w4k-i8-fix-mtp3` / `w4k-i8-fixb`, preset
+  `sg`) and lost at c=64. With 1,024 output tokens, k=7 almost doubled c=1 (553 against 292,
+  `w4k-i8-fix-mtp7-o` / `w4k-i8-fix`, preset `o1k`) and lost from c=32 on. After
+  `TPU_SAMPLER_TOPK_CANDIDATES=128`, MTP k=3 also won at every load with 1,024 output tokens
+  (Final configuration table above).
+- **k=3 against k=4 with long outputs:** at 1,024 output tokens and c=32, k=3 reached 4,869 tokens/s
+  and k=4 3,855 (`w4k-i8-fix-mtp3`, `w4k-i8-fix-mtp4`, preset `o1k`).
+- **The static verify pass, as the post had it:** the kernel already has a pass for fixed-length
+  verify windows, but vLLM-TorchTPU only enables it for DeepSeek-V4. It was expected to matter, since
+  the mixed path sizes its query blocks for prefill. It did not: 1-7% faster in a kernel-only
+  benchmark of a verify step, 0.64 ms saved of a 31.5 ms step in the profile, and end to end with k=3
+  5-11% faster at c=64 but 4% slower at c=32 on ShareGPT, on a different VM from the baseline. Left
+  off (sources under "Final configuration" above).
+- **Random prompts against ShareGPT:** the journey chart uses random 256-token prompts with exactly
+  128 output tokens, so every step does the same work and each change can be compared alone (2,336
+  to 5,604 tokens/s at c=64). The final ShareGPT rows are the mean of two warm passes on one VM
+  (`results/final_sharegpt.tsv`); the stock ShareGPT row (2,025 at c=64) is from an earlier VM of
+  the same type.
+- **Eight chips:** on a v6e-8 with the same INT8 weights and TP=8 + EP, before the kernel fixes,
+  c=64 throughput was 3,836 tokens/s against 3,130 on the v6e-4: 1.23x for twice the chips. A model
+  with 4B active parameters is small for eight chips; two v6e-4 replicas would scale better
+  (`w8x-i8-tp8-ep`, `w4k-i8-base`).
+- **What's left, in full** (`results/xprof/ANALYSIS.md`): before the padded-token skip, the c=1 step
+  was 4.6 ms, the INT8 grouped matmuls 35% and the all-reduces 18%. The skip cuts the first; the
+  all-reduces are untouched. At c=1 they are not limited by bandwidth: each step runs 61 of them, and
+  going from 1 to 64 requests quadrupled their data (16 padded tokens to 64) but made them only 1.2x
+  (o_proj) to 1.4x (after the MoE) slower, comparing the faster of two chips. Most of their cost is a
+  fixed cost per call, plus waiting for the slowest chip after the MoE layer, whose expert work
+  differs by a few microseconds per layer between chips.
+
 ## Key findings
 
 - **EP:** TP+EP beat TP alone on both slices (v6e-8: +40% at c=1, +17% at c=64). Needs

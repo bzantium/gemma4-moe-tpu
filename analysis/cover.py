@@ -8,7 +8,8 @@ bottleneck was. From "Surprise two": a 300-token sequence was computed as one 8,
 block, so 96% of the work was masked out; 512-token blocks stop after the first one.
 
   grid       ink        the block across the whole frame: 1 of 27 columns lit (300 / 8,192)
-  blocks     blueprint  one 8,192-token block against 512-token blocks, at true widths
+  blocks     blueprint  one 8,192-token block against 512-token blocks, at true widths, with the
+                        attention share of a decode step (52% at 64 requests) as the message
   ring       night      96% of the block masked, as one ring cropped by the frame
 
 The chosen one is also written as docs/figures/cover.png (the blog's cover-blocks.png).
@@ -63,27 +64,31 @@ def grid():
 
 
 def blocks():
-    """Before: one 8,192-token block, 300 tokens real. After: 512-token blocks, only the first runs."""
+    """Before: one 8,192-token block, 300 tokens real. After: 512-token blocks, only the first runs.
+
+    Labels say tokens, not kernel block names, so the cover reads without knowing the kernel; the
+    message names what the blocks are and how much of a decode step they took (52% at 64 requests).
+    """
     fig, ax, s = pk.cover_canvas("blueprint", glow=(80, 45))
     pk.cover_grid(ax, s, step=5, major=4)
     x0, w, h = 12, 136, 13
     u = w / BLOCK  # units per token
+    pk.cover_message(ax, s, x0, 76, "attention took 52% of a decode step")
     # before: one block, the real tokens lit, the rest masked (hatched)
-    yb = 50
+    yb = 44
     ax.add_patch(Rectangle((x0, yb), w, h, facecolor="none", edgecolor=s.ink, lw=1.2,
                            hatch="////", zorder=3))  # fmt: skip
     ax.add_patch(Rectangle((x0, yb), REAL * u, h, color=s.accent, lw=0, zorder=4))
-    pk.cover_label(ax, s, x0, yb + h + 4, "bkv 8192   one block, 96% masked", size=11, color=s.ink)
+    pk.cover_label(ax, s, x0, yb + h + 4, "300 real tokens, 8,192 computed", size=12, color=s.ink)
     # after: 16 blocks of 512; the first runs (with the real tokens in it), the rest are skipped
-    ya = 18
+    ya = 14
     for k in range(BLOCK // SMALL):
         bx = x0 + k * SMALL * u
         ax.add_patch(Rectangle((bx + 0.35, ya), SMALL * u - 0.7, h, facecolor="none",
                                edgecolor=s.ink if k == 0 else s.ink2, lw=1.2 if k == 0 else 0.9,
                                ls="-" if k == 0 else (0, (2, 2)), zorder=3))  # fmt: skip
     ax.add_patch(Rectangle((x0 + 0.35, ya), REAL * u, h, color=s.accent, lw=0, zorder=4))
-    pk.cover_label(ax, s, x0, ya + h + 4, "bkv 512   stops after the first block", size=11,
-                   color=s.ink)  # fmt: skip
+    pk.cover_label(ax, s, x0, ya + h + 4, "300 real tokens, 512 computed", size=12, color=s.ink)
     return fig
 
 
