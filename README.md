@@ -71,6 +71,27 @@ done; done
 Each patch stands in for an upstream pull request until it is released; [patches/README.md](patches/README.md)
 maps them. Known problems without a fix are in [docs/known_issues.md](docs/known_issues.md).
 
+## What's here
+
+Where each part of the [post](https://bzantium.github.io/posts/gemma4-moe-tpu/) comes from. Every
+number is in [docs/results.md](docs/results.md); the tables there are built from `results/*.tsv`,
+and [results/README.md](results/README.md) explains run names and raw folders.
+
+| Post section | Script | Results |
+|---|---|---|
+| The setup | `benchmarks/sweep.py`, `scripts/run_suite.sh` | `results/warm_runs.tsv`, `results/raw/01`-`05` |
+| Surprise one: FP8 is the slow format | `analysis/stage3.py`, `analysis/xprof/` | `results/stage3.tsv` (`w4x`, `w8x`), `results/xprof/`, `results/raw/06`, `07` |
+| Making the drafter draft | `patches/patch_mtp_head.sh` | `results/v6e-1/`, `results/mtp_acceptance.tsv`, `results/raw/02` |
+| Surprise two: half the step was masked attention | `patches/rpa_decode_blocks_patch.py`, `benchmarks/kernels/` | `results/stage3.tsv` (`w4k`), `results/rpa_ab.tsv`, `results/kernels/`, `results/raw/08`, `13`, `15` |
+| The fix changed the MTP answer | `analysis/stage3.py` | `results/stage3.tsv` (`w4k-*mtp*`), `results/raw/09`, `11`, `12` |
+| Where it ended up | `benchmarks/gsm8k.py` | `results/final_sharegpt.tsv`, `results/raw/10`, `14` |
+| Try it yourself | `patches/` ([README](patches/README.md)) | `results/raw/14-v6e4-final-sharegpt/res/tryit` |
+
+Figures: `analysis/plots.py` and `analysis/animations.py` write `docs/figures/` (light and dark),
+`analysis/cover.py` the cover, `analysis/export_figures.py` copies them into the blog. The flags of
+every run are in [archive/research-post/run_commands.sh](archive/research-post/run_commands.sh);
+the archive's [INDEX](archive/research-post/INDEX.md) lists the rest.
+
 ## Development
 
 ```bash
