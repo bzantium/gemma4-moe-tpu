@@ -36,7 +36,7 @@ A run name lists what changed from the defaults (TP=4 + EP, FP8 KV cache, `--max
 | `s-best` | the final configuration on one VM |
 
 Other suffixes (`-h`, `-o`, `-n`, `-f`, `b`) mark reruns with one flag changed. The exact flags of
-every run are in [archive/sprint/run_commands.sh](../archive/sprint/run_commands.sh): search for the run name.
+every run are in [archive/research-post/run_commands.sh](../archive/research-post/run_commands.sh): search for the run name.
 
 ## Raw data (`raw/`)
 

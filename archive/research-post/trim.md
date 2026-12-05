@@ -70,3 +70,16 @@ Links fixed by the move: `results/README.md` and `docs/results.md` (twice) point
   the `w4k-i8-best*`, `w4k-i8-fix-mtp3*` and `w4k-i8-fixb` rows that `results/stage3.tsv` has (the
   hand-written "Final configuration" table quotes them). Regenerating adds 34 lines and changes no
   existing number. Left for the owner, since it changes `docs/results.md`.
+
+## Verify (on the `trim` branch)
+
+- `pytest -q`: 23 passed. `ruff check .`: clean. `ruff format --check .`: `analysis/animations.py`
+  would be reformatted, the same as on main.
+- Secret check (the research-repo template's `check_secrets.sh` patterns): none. A scan of all
+  history for personal paths, tokens and keys found only `/home/user` (the TPU VM's user) in
+  benchmark settings and logs.
+- Reproduce dry-run: `bash -n` on every script in `scripts/` and `patches/`, `py_compile` on
+  `patches/` and `benchmarks/`, `benchmarks/sweep.py --help`.
+- `analysis/summary.py`: the same 34 added rows as on main (see above), nothing else.
+- Links: every relative link and anchor in the repo's Markdown resolves; the post's four paths
+  (root, the three patches) exist on the branch.
