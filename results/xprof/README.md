@@ -1,7 +1,7 @@
 # XProf traces: Gemma 4 26B-A4B on v6e-4 (TP4 + EP)
 
 Traces were captured with `vllm serve --profiler-config.profiler torch` and `vllm bench serve --profile`,
-random 256 in / 128 out, at concurrency 1 and 64 (`archive/sprint/vm/cloudshell/run4x.sh`, `prof` preset).
+random 256 in / 128 out, at concurrency 1 and 64 (the `prof` preset in `archive/research-post/run_commands.sh`).
 Runs: FP8 checkpoint (`fp8`), the same checkpoint requantized to INT8 (`i8`, `_r1` = repeat), BF16 (`bf16`, c=1 only).
 
 - `ANALYSIS.md`: the write-up (step breakdown, where FP8 and INT8 differ, kernel candidates).
